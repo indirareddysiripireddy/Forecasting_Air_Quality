@@ -2,6 +2,14 @@
 
 Updated 2026-12-11 (Asia/Kolkata).
 
+## Live account backend connected
+
+The public frontend now connects to **https://aerosense-api.vercel.app**, backed by a dedicated **Neon PostgreSQL database in the same Vercel account as the website**. No Render resources were created. Registration/sign-in, Secure HttpOnly session restoration, cloud profile/preferences, owned alert management/evaluation/history and logout are deployed. The prior public-provider/browser-only limitations below are historical and superseded for these features. [Deployment details](docs/live_backend.md).
+
+The lightweight hosted API preserves production settings and database TLS verification, with bounded genuine provider ingestion instead of a long-lived worker. Migration 0008 fixes the historical mojibake alert-unit constraint that fresh databases exposed. Alerts are checked every minute while the Alerts page is visible and on Evaluate now; email/push/closed-page continuous monitoring remain unconfigured. Native ML training/inference remains separate; published research reports stay explicitly historical.
+
+Latest checks: 154 backend tests passed after the corrective migration; 41 frontend unit/API tests passed; the live account lifecycle browser workflow passed, and a genuine ozone crossing produced one deduplicated in-app event. Four verification-only accounts were removed; unrelated users were untouched. Private verification evidence is retained locally under the ignored `docs/verification/live_*` paths and is not published.
+
 ## Stitch layout alignment and GitHub publication
 
 The supplied ten screen exports were compared against each application screen. The shared shell/navigation, split landing hero with real telemetry, six capability cards, pipeline/source/stack sections, dashboard summary/weather/outlook hierarchy, city comparison, RMSE bars, historical quality ring and five health-guidance panels now follow the references. The eleventh profile screen follows the shared design system. Reference mock data and unsupported AQI/ML/uncertainty claims remain excluded. [Detailed mapping](docs/stitch_alignment.md).

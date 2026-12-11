@@ -6,9 +6,6 @@ No unverified severe-range extrapolation, gas exception or rounding rule is inve
 
 import math
 
-import numpy as np
-import pandas as pd
-
 AUTHORITY = "https://airquality.cpcb.gov.in/ccr_docs/FINAL-REPORT_AQI_.pdf"
 PROFILE = "CPCB_2014_TABLE_3_11_24H_CONSERVATIVE_V1"
 INDEX_BANDS = ((0, 50), (51, 100), (101, 200), (201, 300), (301, 400))
@@ -39,6 +36,9 @@ def unavailable(reason):
 def calculate_predicted_aqi(
     hourly, *, timestamp_semantics, same_spatial_support, kind="ml_prediction"
 ):
+    import numpy as np
+    import pandas as pd
+
     if timestamp_semantics != "interval_average":
         return unavailable("VERIFIED_HOURLY_AVERAGING_REQUIRED")
     if not same_spatial_support:

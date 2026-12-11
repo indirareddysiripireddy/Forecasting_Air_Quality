@@ -139,6 +139,21 @@ def evaluate(request: Request, user=Depends(current_user), session=Depends(get_s
         (str(user.id), "alert-evaluation"), 6, __import__("time").monotonic()
     ):
         raise APIError(429, "RATE_LIMITED", "Wait before evaluating alerts again")
+    if request.app.state.settings.serverless_on_demand:
+        from app.services.on_demand import refresh_estimates
+
+        locations = session.scalars(
+            select(AlertRule.location_id)
+            .where(
+                AlertRule.user_id == user.id,
+                AlertRule.enabled.is_(True),
+                AlertRule.deleted_at.is_(None),
+            )
+            .distinct()
+            .limit(3)
+        ).all()
+        for location_id in locations:
+            refresh_estimates(request, location_id)
     return envelope(request, evaluate_owned(session, user.id))
 
 
@@ -227,6 +242,19 @@ def refresh_location(request: Request, location_id: UUID, session=Depends(get_se
             429, "RATE_LIMITED", "Location refresh is limited to five requests per minute"
         )
     now = datetime.now(UTC)
+    if request.app.state.settings.serverless_on_demand:
+        from app.services.on_demand import refresh_estimates
+
+        refresh_estimates(request, location_id)
+        return envelope(
+            request,
+            RefreshBatch(
+                location_id=location_id,
+                jobs=[],
+                reused_recent_data=True,
+                providers=["open_meteo_air_quality", "open_meteo_weather"],
+            ),
+        )
     jobs, providers = [], ["open_meteo_air_quality", "open_meteo_weather"]
     for provider in providers:
         recent = session.scalar(

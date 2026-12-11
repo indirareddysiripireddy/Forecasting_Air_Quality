@@ -112,6 +112,12 @@ def stations(
 def current(
     request: Request, query: Annotated[CurrentQuery, Query()], session=Depends(get_session)
 ):
+    if request.app.state.settings.serverless_on_demand and query.source_kind == "modelled_estimate":
+        from app.services.on_demand import refresh_estimates
+
+        if not session.get(Location, query.location_id):
+            raise APIError(404, "LOCATION_NOT_FOUND", "Location does not exist")
+        refresh_estimates(request, query.location_id)
     data, status, warnings = AirQualityService(session, pager(request)).current(query)
     return envelope(request, data, status=status, warnings=warnings)
 

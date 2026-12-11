@@ -1,6 +1,6 @@
 "use client";
 import { BrowserAlerts } from "./public-workspace";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Bell, RefreshCw, Pencil, Trash2 } from "lucide-react";
 import { useApp } from "@/components/providers";
 import { Badge, Notice, PageTitle, Panel, State } from "@/components/ui";
@@ -33,6 +33,31 @@ function ConnectedAlertManager() {
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
   const [pendingDelete, setPendingDelete] = useState<string | null>(null);
+  const reloadRules = alerts.reload;
+  const reloadEvents = history.reload;
+  useEffect(() => {
+    if (!user || !authReady) return;
+    let cancelled = false;
+    const check = async () => {
+      if (document.visibilityState !== "visible") return;
+      try {
+        await api.evaluateAlerts();
+        if (!cancelled) {
+          reloadRules();
+          reloadEvents();
+        }
+      } catch (error) {
+        if (!cancelled)
+          setError(`Automatic alert check: ${(error as Error).message}`);
+      }
+    };
+    void check();
+    const timer = window.setInterval(() => void check(), 60000);
+    return () => {
+      cancelled = true;
+      window.clearInterval(timer);
+    };
+  }, [user, authReady, reloadRules, reloadEvents]);
   const refresh = () => {
     alerts.reload();
     history.reload();
@@ -525,8 +550,9 @@ function ConnectedAlertManager() {
         <Notice>
           Threshold crossings require two compatible samples, freshness and
           cooldown checks. Repeated evaluation is deduplicated. In-app history
-          is available; email and browser push are not enabled. Run the optional
-          alert evaluator for ongoing local checks.
+          is available; email and browser push are not enabled. Rules are
+          checked automatically every minute while this page is visible.
+          Evaluation is not continuous when this page is closed.
         </Notice>
       </div>
     </>

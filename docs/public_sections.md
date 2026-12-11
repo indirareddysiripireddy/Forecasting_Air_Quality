@@ -1,3 +1,5 @@
+> Live update, 11 December 2026: accounts, saved preferences and in-app alerts now use the hosted FastAPI service and dedicated Neon PostgreSQL database in the existing Vercel account. Prior browser-only/unhosted statements below are historical for those features. [Current deployment and limitations](live_backend.md).
+
 # Public website sections
 
 Updated 10 December 2026. Public URL: https://aerosense-ai-eight.vercel.app

@@ -78,6 +78,11 @@ export function Models() {
   const models = useResource(`models:${target}:${horizon}`, () =>
     api.models(target, horizon),
   );
+  const reportMode =
+    publicMode ||
+    !!models.result?.meta.warnings.includes(
+      "PUBLISHED_HISTORICAL_RESEARCH_SNAPSHOT",
+    );
   const datasets = [
     ...new Set(models.result?.data.map((m) => m.dataset_version_id) ?? []),
   ];
@@ -129,7 +134,7 @@ export function Models() {
         description="Compare real experiments. See what each model learned, and where it falls short."
       />
       <ResearchNotice />
-      {publicMode && (
+      {reportMode && (
         <Notice>
           Published research report · New Delhi · PM2.5 and PM10 · +24 hours ·
           exported 10 December 2026. These are actual held-out experiment scores
@@ -147,7 +152,7 @@ export function Models() {
           >
             {pollutants
               .filter(
-                (p) => !publicMode || p.code === "pm25" || p.code === "pm10",
+                (p) => !reportMode || p.code === "pm25" || p.code === "pm10",
               )
               .map((p) => (
                 <option key={p.code} value={p.code}>
@@ -163,7 +168,7 @@ export function Models() {
             value={horizon}
             onChange={(e) => setHorizon(Number(e.target.value))}
           >
-            {(publicMode ? [24] : [1, 6, 12, 24, 48, 72]).map((h) => (
+            {(reportMode ? [24] : [1, 6, 12, 24, 48, 72]).map((h) => (
               <option key={h} value={h}>
                 +{h} hours
               </option>
@@ -180,7 +185,7 @@ export function Models() {
             >
               {datasets.map((d) => (
                 <option key={d} value={d}>
-                  {publicMode ? "New Delhi · historical research dataset" : d}
+                  {reportMode ? "New Delhi · historical research dataset" : d}
                 </option>
               ))}
             </select>

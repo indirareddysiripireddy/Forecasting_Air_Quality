@@ -1,3 +1,5 @@
+> Live update, 11 December 2026: accounts, saved preferences and in-app alerts now use the hosted FastAPI service and dedicated Neon PostgreSQL database in the existing Vercel account. Prior browser-only/unhosted statements below are historical for those features. [Current deployment and limitations](live_backend.md).
+
 # Data source register
 
 Updated 2026-12-10. Open-Meteo AQ, weather, geocoding and historical weather were implemented and verified with real New Delhi requests, database storage and API reads. OpenAQ and CPCB are conditional adapters without configured live access in this workspace. See [integration operations](environment_integration.md) and [actual verification](verification/phase3_live.json). Terms and coverage still require review for each additional deployment/location.

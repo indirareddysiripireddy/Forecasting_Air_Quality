@@ -1,3 +1,5 @@
+> Live update, 11 December 2026: accounts, saved preferences and in-app alerts now use the hosted FastAPI service and dedicated Neon PostgreSQL database in the existing Vercel account. Prior browser-only/unhosted statements below are historical for those features. [Current deployment and limitations](live_backend.md).
+
 > Current frontend deployment and server gateway: [Stitch/Vercel architecture update](stitch_update.md#api-gateway-and-hosted-behavior). Public environmental mode is stateless; the full PostgreSQL/FastAPI/worker architecture remains the backend-connected system described below.
 
 # Architecture specification — application and local deployment

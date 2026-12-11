@@ -10,7 +10,6 @@ from starlette.middleware.cors import CORSMiddleware
 
 from app.api.v1.environment import router as environment_router
 from app.api.v1.integration import router as integration_router
-from app.api.v1.ml import router as ml_router
 from app.api.v1.routes import router
 from app.core.config import Settings
 from app.core.errors import error_response, install_handlers
@@ -68,7 +67,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     install_handlers(app)
     app.include_router(router, prefix="/api/v1")
     app.include_router(environment_router, prefix="/api/v1")
-    app.include_router(ml_router, prefix="/api/v1")
+    if settings.enable_ml_routes:
+        from app.api.v1.ml import router as ml_router
+
+        app.include_router(ml_router, prefix="/api/v1")
     app.include_router(integration_router, prefix="/api/v1")
 
     @app.middleware("http")

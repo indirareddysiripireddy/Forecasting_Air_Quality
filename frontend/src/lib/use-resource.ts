@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { Envelope } from "./types";
 export function useResource<T>(
   key: string | null,
@@ -10,6 +10,7 @@ export function useResource<T>(
     ref.current = loader;
   });
   const [revision, setRevision] = useState(0);
+  const reload = useCallback(() => setRevision((n) => n + 1), []);
   const [state, setState] = useState<{
     key: string | null;
     revision: number;
@@ -39,6 +40,6 @@ export function useResource<T>(
     result: matches ? state.result : null,
     error: matches ? state.error : null,
     loading: !!key && (!matches || state.loading),
-    reload: () => setRevision((n) => n + 1),
+    reload,
   };
 }

@@ -45,7 +45,19 @@ async function handle(
     const point =
       request.nextUrl.searchParams.get("location_id")?.startsWith("point:") ||
       segments.some((s) => s.startsWith("point:"));
-    if (configured && path !== "locations/current" && !point) {
+    const publishedResearch =
+      process.env.BACKEND_PUBLISHED_RESEARCH === "1" &&
+      request.method === "GET" &&
+      (path === "models" ||
+        path === "models/metrics" ||
+        /^models\/.+\/(predictions|explanations)$/.test(path) ||
+        path === "forecast/model");
+    if (
+      configured &&
+      path !== "locations/current" &&
+      !point &&
+      !publishedResearch
+    ) {
       const base = new URL(configured);
       if (
         !["https:", "http:"].includes(base.protocol) ||

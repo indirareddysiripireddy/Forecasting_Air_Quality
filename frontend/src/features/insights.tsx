@@ -30,10 +30,15 @@ export function Insights() {
     location ? `insight-models:${location.id}` : null,
     () => api.models("pm25", 24),
   );
+  const reportMode =
+    publicMode ||
+    !!models.result?.meta.warnings.includes(
+      "PUBLISHED_HISTORICAL_RESEARCH_SNAPSHOT",
+    );
   const sources = useResource("insight-sources", api.sources);
   const candidates =
     models.result?.data.filter(
-      (m) => publicMode || m.location_id === location?.id,
+      (m) => reportMode || m.location_id === location?.id,
     ) ?? [];
   const [version, setVersion] = useState("");
   const selected =
@@ -96,7 +101,7 @@ export function Insights() {
         </article>
       </div>
       <ResearchNotice />
-      {publicMode && (
+      {reportMode && (
         <Notice>
           Published New Delhi research explanations · 10 December 2026. SHAP
           values describe historical model behaviour, independently of your

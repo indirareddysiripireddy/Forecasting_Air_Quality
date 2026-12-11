@@ -36,3 +36,6 @@ Thumbs.db
 .local/
 .vercel/
 .ruff_cache/
+
+# Live production verification may contain account-derived records; retain locally only.
+/docs/verification/live_*

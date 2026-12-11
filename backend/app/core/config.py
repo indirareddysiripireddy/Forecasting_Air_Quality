@@ -29,6 +29,8 @@ class Settings(BaseSettings):
     display_timezone: str = "Asia/Kolkata"
     log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR"] = "INFO"
     db_pool_size: int = Field(default=5, ge=1, le=50)
+    enable_ml_routes: bool = True
+    serverless_on_demand: bool = False
     db_connect_timeout: int = Field(default=3, ge=1, le=30)
     max_request_bytes: int = Field(default=65536, ge=4096, le=1048576)
     auth_concurrency: int = Field(default=4, ge=1, le=16)

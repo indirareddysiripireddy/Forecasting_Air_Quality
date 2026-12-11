@@ -13,14 +13,14 @@ An India-first environmental intelligence platform with a Stitch-aligned interfa
 - 56 verified city records plus worldwide remote search and explicit device-location consent.
 - Real pollutant/weather estimates, supported recent history, external hourly/daily forecasts, source attribution, timestamps and CSV export.
 - Six published New Delhi research experiments with recorded metrics, held-out predictions and SHAP reports.
-- Browser-saved concentration rules, home-city preferences and on-demand diagnostics on the public site.
+- Authenticated cloud accounts, saved preferences and owned in-app alert rules/history on the public site.
 - Native backend supports authenticated accounts/preferences/alerts/admin, PostgreSQL persistence, provider ingestion, job workers and signed research artifacts.
 
 ### Data integrity and deployment scope
 
 Station observations, modelled grid estimates, third-party atmospheric forecasts and local ML research predictions remain distinct. Missing data and provider errors are never replaced with invented values. Official CPCB AQI requires eligible averaging windows/coverage; no unsupported AQI category is assigned.
 
-The public Vercel deployment serves real public-provider data and a published historical research snapshot. Browser watchlists/settings are local to the device. It does **not** imply hosted cloud accounts, background alert delivery, PostgreSQL workers or live ML inference. The native backend retains those authenticated workflows locally. Research scores are retrospective evaluations against modelled targets, not station-ground-truth validation or production promotion.
+The public Vercel deployment now connects to a real FastAPI API and dedicated Neon PostgreSQL database for accounts, saved profiles/preferences and owned in-app alerts. Alert evaluation runs while the Alerts page is visible or on demand; email/push and continuous closed-page monitoring are not enabled. The native ML training/inference workflows remain separate. [Live backend setup and verification](docs/live_backend.md). Research scores are retrospective evaluations against modelled targets, not station-ground-truth validation or production promotion.
 
 ## Run in VS Code on Windows
 

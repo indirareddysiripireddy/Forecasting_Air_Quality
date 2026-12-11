@@ -1,0 +1,62 @@
+> Current implemented schema: 35 domain tables plus Alembic metadata, migrations 0001–0007. Phase 8 fresh-native initialization/migrations were verified; Compose uses a separate PostgreSQL volume and successful one-shot migration dependency. See [deployment](deployment.md) and [actual fresh-install evidence](verification/phase8_fresh_install.json). Historical design sections below remain a planning baseline.
+
+# PostgreSQL logical schema
+
+Phase 6 migration `0006` adds alert soft deletion and a rule/time event index, retaining genuine history. There remain 35 domain tables plus Alembic metadata; no scientific data is seeded. See [integration](integration.md).
+
+Phase 4 migration `0005` adds `prediction_scores` (unique per saved forecast, immutable actual revision), `model_monitoring_runs` and `model_versions.model_details`. There are 35 domain tables. The existing dataset/training/model/metric/forecast entities now hold actual versioned research experiments. Research models remain registered rather than active.
+
+Phase 3 adds `provider_http_cache`, `provider_states` and `ingestion_rejections` (33 domain tables total). Source payloads retain raw JSON; observations retain explicit sample times, per-record coordinates and timestamp semantics; ingestion logs include location, duplicate counts and structured details. External forecast issue/cutoff timestamps are nullable when the upstream does not supply them. Migrations through `0004` also fix baseline humidity percent escaping and enforce coordinate CHECK constraints. The original entity inventory below remains the foundation design, with these implemented refinements.
+
+This logical contract is now backed by `backend/app/models/__init__.py` and static Alembic revision `0001`, which creates all 30 domain tables. All tables use UUID primary key `id` unless a composite key is stated. Timestamps use `timestamptz` in UTC. Mutable records have `created_at`, `updated_at`; append-only records have `created_at`. Missing means SQL NULL, never zero. Controlled vocabularies use CHECK constraints. JSONB holds provider extras, not substitutes for relational keys.
+
+Phase 2 refinements: stations store actual coordinates independently of city coordinates; series have a domain discriminator enforced by composite observation foreign keys; model scope includes nullable location for a single-active-model partial index. Preferences permit an unset AQI standard until verified rules exist, and offline training may omit a job ID. Revision selection is implemented with ranked SQL queries rather than a database view. Provider/payload consistency across different tables, advanced AQI/explanation lineage and model promotion are later service gates; the existence of their tables does not implement those workflows. Production append-only privileges and migration/application role separation remain deployment configuration work.
+
+## Entities and relationships
+
+| Entity | Required fields and relationships | Uniqueness / rules |
+|---|---|---|
+| users | email, display_name nullable, password_hash, role(member/admin), active, email_verified_at nullable | unique normalized email; never plaintext passwords |
+| auth_sessions | user_id → users, refresh_token_hash, family_id, expires_at, revoked_at nullable | unique token hash; rotation/revocation tracked |
+| user_preferences | user_id → users, timezone, theme, default_location_id → locations nullable, aqi_standard_id → aqi_standards | one per user; IANA timezone |
+| saved_locations | user_id → users, location_id → locations, label | composite PK(user_id, location_id) |
+| locations | name, country_code, region nullable, latitude, longitude, timezone, geocoder_ref nullable | latitude [-90,90], longitude [-180,180]; no name-only deduplication |
+| data_sources | code, name, source_url, license_url nullable, attribution, enabled, config_reference | unique code; config reference contains no secret |
+| monitoring_stations | source_id → data_sources, external_id, location_id → locations, name, operator nullable, active | unique(source_id, external_id); verified provider station only |
+| series | source_id → data_sources, location_id → locations, station_id → monitoring_stations nullable, external_key, variable_code, canonical_unit, data_kind, spatial_support, grid_metadata JSONB nullable | unique(source_id, external_key); kind station_observation or modelled_estimate; station FK required for station kind |
+| ingestion_runs | source_id → data_sources, job_id → jobs nullable, started_at, finished_at nullable, status, read_count, accepted_count, rejected_count, error_code nullable | nonnegative counts; running/succeeded/partial/failed |
+| source_payloads | ingestion_run_id → ingestion_runs, content_hash, storage_uri, retrieved_at, source_issued_at nullable | unique(ingestion_run_id, content_hash); immutable reference |
+| air_quality_observations | series_id → series, payload_id → source_payloads, period_start, period_end, source_updated_at nullable, retrieved_at, value nullable, raw_unit, quality_flags JSONB, revision | unique(series_id, period_start, period_end, revision); pollutant series only; end > start |
+| weather_observations | same measurement fields and FKs as air_quality_observations | same uniqueness; weather series only; station or modelled history explicitly typed |
+| aqi_standards | code, version, authority_url, rules_checksum, configuration JSONB | unique(code,version); immutable verified rules |
+| aqi_results | location_id → locations, station_id → monitoring_stations nullable, standard_id → aqi_standards, window_start, window_end, data_kind, forecast_run_id → forecast_runs nullable, value nullable, category nullable, dominant_pollutant nullable, status, reason nullable, input_hash | unique(input_hash,standard_id); status available/insufficient_data/out_of_range; external and ML runs cannot mix |
+| aqi_inputs | aqi_result_id → aqi_results, air_quality_observation_id → air_quality_observations nullable, forecast_record_id → forecast_records nullable, pollutant, valid_hours, sub_index nullable | exactly one observation or forecast FK; retain every contributing measurement |
+| dataset_versions | name, manifest_uri, checksum, provenance JSONB, period_start, period_end, row_count, feature_schema_version, created_by → users nullable | unique checksum; immutable snapshot and split definitions |
+| training_runs | dataset_version_id → dataset_versions, job_id → jobs, algorithm, configuration JSONB, random_seed, started_at, finished_at nullable, status, code_revision, environment_uri | immutable completed experiment; status queued/running/succeeded/failed |
+| model_versions | training_run_id → training_runs, version, artifact_uri, checksum, target, horizon_hours, feature_schema_version, status, promoted_by → users nullable | unique version; registered/validated/active/retired; only validated artifacts may activate |
+| model_evaluation_metrics | model_version_id → model_versions, split, location_id → locations nullable, horizon_hours, metric, value nullable, undefined_reason nullable, n_samples, unit | unique(model_version_id, split, location scope, horizon_hours, metric) including NULL scope via NULLS NOT DISTINCT; no undefined NaN |
+| forecast_runs | location_id → locations, station_id → monitoring_stations nullable, source_id → data_sources nullable, model_version_id → model_versions nullable, external_run_key nullable, kind, issued_at, available_at, feature_cutoff_at, retrieved_at nullable, payload_id → source_payloads nullable | external_forecast requires source, origin key and payload; ml_prediction requires model version; mutually exclusive identity |
+| forecast_records | run_id → forecast_runs, pollutant_or_weather_code, valid_at, horizon_hours, value nullable, unit, lower_bound nullable, upper_bound nullable, interval_method nullable, interval_level nullable, quality_flags | unique(run_id, pollutant_or_weather_code, valid_at); horizon 1..72 for AeroSense; lower ≤ upper; intervals all-or-none |
+| prediction_explanations | forecast_record_id → forecast_records, method, artifact_uri, base_value nullable, feature_schema_version, limitations | unique(forecast_record_id,method); ML only |
+| insights | location_id → locations, aqi_result_id → aqi_results nullable, forecast_run_id → forecast_runs nullable, evidence_window, rule_version, text, evidence JSONB, generated_at | evidence points to actual records; descriptive, no causal claims |
+| advisory_rules | standard_id → aqi_standards, category, version, guidance JSONB, authority_url, reviewed_at | unique(standard_id,category,version); editorially verified guidance |
+| alert_rules | user_id → users, location_id → locations, metric, threshold, unit, standard_id → aqi_standards nullable, data_kind, channel, cooldown_minutes, enabled | AQI needs standard; pollutant needs unit; allowed channels in_app/email |
+| notification_consents | user_id → users, channel, granted_at, revoked_at nullable, policy_version | current email consent required at send time; retain consent history |
+| alert_events | rule_id → alert_rules, aqi_result_id → aqi_results nullable, forecast_record_id → forecast_records nullable, air_quality_observation_id → air_quality_observations nullable, triggered_at, dedup_key, evidence JSONB | unique dedup_key; exactly one typed evidence FK |
+| notification_deliveries | alert_event_id → alert_events, channel, status, attempts, next_attempt_at nullable, provider_message_id nullable, delivered_at nullable | unique(alert_event_id,channel); queued/sent/failed/suppressed |
+| jobs | kind, payload JSONB, idempotency_key, status, run_after, lease_until nullable, worker_id nullable, heartbeat_at nullable, attempts, max_attempts, last_error nullable | unique idempotency_key; bounded retry and dead-letter status |
+| system_audit_logs | actor_id → users nullable, action, resource_type, resource_id nullable, request_id, occurred_at, redacted_details JSONB | append-only; restrict update/delete privileges; no passwords/tokens |
+
+## Integrity refinements for migrations
+
+Use the typed observation/forecast foreign keys above plus exactly-one CHECK constraints; no generic unvalidated evidence IDs. AQI inputs use pollutant observations or pollutant forecast records only. Validate series variable/unit combinations with CHECK constraints in the initial supported variable set. Forecast series do not enter observation tables. Each AQI result may reference many input rows for a pollutant; per-pollutant sub-index summaries are derived from those rows and versioned rules.
+
+Observation source corrections append revisions. A current-revision view selects the newest accepted revision for each source period; re-ingesting an identical payload is idempotent. Also constrain source/station/series ownership using composite foreign keys or transactional validation. Forecast origin identity is `unique(source_id, external_run_key, location_id)` for external runs and `unique(model_version_id, issued_at, location_id, feature_cutoff_at)` for ML runs. Single-active-model rules apply per target/location scope/horizon, not globally.
+
+## Query and retention plan
+
+Indexes: observations `(series_id, period_end DESC)`, forecasts `(run_id, valid_at)`, forecast_runs `(location_id, kind, issued_at DESC)`, AQI `(location_id, window_end DESC)`, ingestion `(source_id, started_at DESC)`, jobs `(status, run_after)`, alerts `(user_id, enabled)` and audit `(occurred_at DESC)`. Add BRIN/time partitions only after benchmarking. Station bounding queries initially use coordinate bounds; PostGIS can replace this later.
+
+Users own many sessions, saved locations, rules and consent records. Locations own many stations/series/runs. Sources own many stations/series/ingestion runs. Dataset → training runs → model versions → metrics and ML forecasts forms the experiment lineage. Each forecast run owns many forecast records; AQI stores explicit input lineage. Alert rule → events → deliveries forms the notification audit chain.
+
+Delete user sessions/preferences/saved locations with the user; anonymize audit actors and retain scientific data. Restrict deletion of referenced scientific records, standards, sources, datasets and models. Define retention and personal-data deletion policy before production; no destructive retention jobs by default. Large payload/artifact retention must preserve reproducible dataset references. Backup/restore and schema rollback rehearsals are Phase 7/8 acceptance gates.

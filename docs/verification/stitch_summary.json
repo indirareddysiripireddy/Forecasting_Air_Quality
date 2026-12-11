@@ -1,0 +1,49 @@
+{
+  "verified_at": "2026-12-10T16:38:00.080197+00:00",
+  "production_url": "https://aerosense-ai-eight.vercel.app",
+  "deployment_id": "dpl_4WT3qVwTHK8Zf8waLtuDZzBLEeLw",
+  "backend_pytest": {
+    "passed": 154,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 159.45
+  },
+  "frontend_unit": {
+    "passed": 41,
+    "failed": 0
+  },
+  "ui_browser": {
+    "passed": 15
+  },
+  "location_browser": {
+    "passed": 3,
+    "identity_fixtures": "explicit isolated test-only; environmental responses genuine"
+  },
+  "deployed_location_browser": {
+    "passed": 2,
+    "environmental_fixtures": false
+  },
+  "deployed_screens": {
+    "passed": 11,
+    "uncaught_page_errors": 0
+  },
+  "real_backend_workflows": {
+    "startTime": "2026-12-10T16:31:51.120Z",
+    "duration": 65798.484,
+    "expected": 9,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "city_catalog": {
+    "verified": 56,
+    "india": 36,
+    "worldwide_remote_search": true
+  },
+  "public_backend_connected": false,
+  "public_environmental_data": "real Open-Meteo modelled estimates and external forecasts",
+  "public_auth_alerts_ml": "unavailable until HTTPS FastAPI/PostgreSQL/workers/artifacts are hosted",
+  "local_login_location_prompt": "verified",
+  "precise_device_coordinates_persisted_to_database": false,
+  "production_build": "passed"
+}

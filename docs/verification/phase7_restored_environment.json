@@ -1,0 +1,12 @@
+{
+  "database_revision": "0007",
+  "development_users": 0,
+  "synthetic_sources": 0,
+  "aqi_results": 0,
+  "model_versions": 57,
+  "active_models": 0,
+  "evaluation_metrics": 684,
+  "frontend_status": 200,
+  "proxy_health_status": 200,
+  "served_contract_matches_generated": true
+}

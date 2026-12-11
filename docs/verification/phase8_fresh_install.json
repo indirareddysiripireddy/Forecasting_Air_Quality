@@ -1,0 +1,97 @@
+{
+  "kind": "native_fresh_install_verification",
+  "container_execution": false,
+  "database_port": 55434,
+  "steps": {
+    "initdb": "passed",
+    "postgres_start": "passed",
+    "fresh_migrations": "passed",
+    "postgres_stop": "passed"
+  },
+  "postgres_version": "PostgreSQL 16.16, compiled by Visual C++ build 1944, 64-bit",
+  "migration_revision": "0007",
+  "domain_tables": 35,
+  "location": {
+    "id": "09ff7480-94d5-495c-9265-4a761446f0de",
+    "name": "New Delhi",
+    "latitude": 28.62137,
+    "longitude": 77.2148
+  },
+  "providers": {
+    "open_meteo_air_quality": {
+      "id": "ef102e56-5252-4873-8fa6-e6fbdf20c441",
+      "status": "succeeded",
+      "read_count": 1968,
+      "accepted_count": 1968,
+      "rejected_count": 0,
+      "duplicate_count": 0,
+      "error_code": null,
+      "details": {
+        "parameters": {
+          "past_days": "10",
+          "forecast_hours": "72"
+        },
+        "cache_hit": false,
+        "retrieved_at": "2026-12-10T15:33:23.417587+00:00",
+        "payload_hash": "39b443988f0f6e0c5afbb6abdbaf6b5cbea3230d5b4101ce63a617e6628e3a7f",
+        "metadata": {
+          "latitude": 28.599998,
+          "longitude": 77.20001,
+          "product": "cams_global",
+          "issued_at_status": "not_supplied_by_endpoint",
+          "hourly_values_are_aqi_windows": false,
+          "forecast_horizon_reference": "retrieval_time_not_provider_issue_time"
+        },
+        "kinds": [
+          "external_forecast",
+          "modelled_estimate"
+        ]
+      }
+    },
+    "open_meteo_weather": {
+      "id": "11a07062-ff2c-4bb4-8e30-b242270737ec",
+      "status": "succeeded",
+      "read_count": 984,
+      "accepted_count": 984,
+      "rejected_count": 0,
+      "duplicate_count": 0,
+      "error_code": null,
+      "details": {
+        "parameters": {
+          "past_days": "10",
+          "forecast_hours": "72"
+        },
+        "cache_hit": false,
+        "retrieved_at": "2026-12-10T15:33:33.522813+00:00",
+        "payload_hash": "8313aa8eeb1a31169af874b2abc81f372b767311b0d572ff0d7faaca8665956c",
+        "metadata": {
+          "latitude": 28.646748,
+          "longitude": 77.17218,
+          "product": "weather_forecast",
+          "issued_at_status": "not_supplied_by_endpoint",
+          "hourly_values_are_aqi_windows": false,
+          "forecast_horizon_reference": "retrieval_time_not_provider_issue_time"
+        },
+        "kinds": [
+          "external_forecast",
+          "modelled_estimate"
+        ]
+      }
+    }
+  },
+  "api_readiness": 200,
+  "current": {
+    "status": 200,
+    "air_measurements": 6,
+    "weather_measurements": 3,
+    "aqi": null
+  },
+  "fresh_model_status": {
+    "status": "unavailable",
+    "warnings": [
+      "MODEL_OR_HORIZON_NOT_TRAINED"
+    ],
+    "value": null
+  },
+  "status": "passed"
+}

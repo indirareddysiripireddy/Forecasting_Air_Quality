@@ -1,0 +1,20 @@
+{
+  "source_url": "https://cpcb.gov.in/",
+  "license_url": "",
+  "rights_verified": false,
+  "value_semantics": "unverified",
+  "units": {},
+  "timezone": "Asia/Kolkata",
+  "timestamp_format": null,
+  "averaging_hours": null,
+  "columns": {
+    "city": "city",
+    "station_id": "station_id",
+    "station_name": "station_name",
+    "latitude": "latitude",
+    "longitude": "longitude",
+    "pollutant": "pollutant",
+    "value": "value",
+    "observed_at": "observed_at"
+  }
+}

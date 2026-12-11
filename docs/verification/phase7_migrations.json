@@ -1,0 +1,8 @@
+{
+  "database": "aerosense_migrations_test",
+  "upgrade": "0007",
+  "downgrade": "0006",
+  "reupgrade": "0007",
+  "schema_drift": false,
+  "status": "passed"
+}

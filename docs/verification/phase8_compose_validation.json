@@ -1,0 +1,21 @@
+{
+  "compose_version": "5.8.1",
+  "config_exit_code": 0,
+  "services": [
+    "alert-worker",
+    "api",
+    "db",
+    "frontend",
+    "ingestion-worker",
+    "migrate",
+    "ml-worker"
+  ],
+  "schema_and_interpolation": "passed",
+  "migration_order": "passed",
+  "loopback_ports_only": "passed",
+  "database_host_port_published": false,
+  "application_root_filesystems_read_only": true,
+  "private_configuration_values_redacted": true,
+  "container_build": "not_run_no_engine",
+  "container_start": "not_run_no_engine"
+}

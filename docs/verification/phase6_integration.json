@@ -1,0 +1,169 @@
+{
+  "verified_at": "2026-12-10T13:22:52.091921+00:00",
+  "phase": 6,
+  "phase7_started": false,
+  "backend_api_version": "0.6.0",
+  "checks": {
+    "backend_pytest": {
+      "passed": 128,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 73.63
+    },
+    "frontend_unit_api": {
+      "passed": 24,
+      "failed": 0
+    },
+    "real_backend_browser": {
+      "passed": 9,
+      "failed": 0,
+      "api_payloads_mocked": false,
+      "database": "aerosense_workflows_test",
+      "extra_admin_job_submission": "passed focused verification"
+    },
+    "isolated_ui_regression": {
+      "passed": 9,
+      "failed": 0,
+      "fixtures": "explicitly test-only; never production"
+    },
+    "typescript": "passed",
+    "eslint": "passed without warnings",
+    "prettier": "passed",
+    "production_build": "passed",
+    "migration_0006": "upgrade/downgrade-to-0005/re-upgrade/schema-check passed on disposable database",
+    "served_openapi_matches_generated": true,
+    "session_scope_guards": "Late private responses/account transitions discarded; refreshed resource failures do not expire the valid session",
+    "focused_real_authentication": "passed after final session-scope fix",
+    "final_documentation_and_bundle_scan": {
+      "files": 137,
+      "production_js_bundles": 27,
+      "issues": 0
+    }
+  },
+  "workflows": [
+    {
+      "name": "Dashboard city selection and genuine air/weather data",
+      "status": "passed"
+    },
+    {
+      "name": "External and research future forecasts",
+      "status": "passed"
+    },
+    {
+      "name": "Actual trained model comparison",
+      "status": "passed"
+    },
+    {
+      "name": "Historical UTC filters and provenance CSV",
+      "status": "passed"
+    },
+    {
+      "name": "AQI rule creation/evaluation and honest empty history",
+      "status": "passed"
+    },
+    {
+      "name": "Real location exploration and available data",
+      "status": "passed"
+    },
+    {
+      "name": "Persistent preferences, profile and real authentication",
+      "status": "passed"
+    },
+    {
+      "name": "Admin protection, queue/audit and job creation",
+      "status": "passed"
+    },
+    {
+      "name": "New Bengaluru geography and genuine provider retrieval",
+      "status": "passed"
+    }
+  ],
+  "development_database": {
+    "users": 0,
+    "alert_rules": 0,
+    "alert_events": 0,
+    "aqi_results": 0,
+    "model_versions": 57,
+    "jobs": 5,
+    "air_quality_observations": 13327,
+    "weather_observations": 6752,
+    "active_models": 0,
+    "workflow_identities": 0,
+    "migration": "0006",
+    "synthetic_environmental_sources": [],
+    "locations": [
+      {
+        "name": "New Delhi",
+        "id": "2182beeb-216e-4664-9610-bfd1854fcd09"
+      }
+    ],
+    "latest_ingestions": [
+      {
+        "provider": "open_meteo_weather",
+        "status": "succeeded",
+        "finished_at": "2026-12-10T18:28:23.503915+05:30",
+        "accepted": 236,
+        "duplicates": 91,
+        "error_code": null
+      },
+      {
+        "provider": "open_meteo_air_quality",
+        "status": "succeeded",
+        "finished_at": "2026-12-10T18:28:22.046308+05:30",
+        "accepted": 438,
+        "duplicates": 216,
+        "error_code": null
+      }
+    ]
+  },
+  "isolated_workflow_database": {
+    "users": 3,
+    "alert_rules": 2,
+    "alert_events": 0,
+    "aqi_results": 0,
+    "model_versions": 57,
+    "jobs": 9,
+    "air_quality_observations": 13555,
+    "weather_observations": 6866,
+    "active_models": 0,
+    "workflow_identities": 3,
+    "migration": "0006",
+    "synthetic_environmental_sources": [],
+    "locations": [
+      {
+        "name": "New Delhi",
+        "id": "2182beeb-216e-4664-9610-bfd1854fcd09"
+      },
+      {
+        "name": "Bengaluru",
+        "id": "c333b640-f449-4654-be16-521ccbff3520"
+      }
+    ],
+    "latest_ingestions": [
+      {
+        "provider": "open_meteo_air_quality",
+        "status": "succeeded",
+        "finished_at": "2026-12-10T18:38:22.804123+05:30",
+        "accepted": 0,
+        "duplicates": 654,
+        "error_code": null
+      },
+      {
+        "provider": "open_meteo_weather",
+        "status": "succeeded",
+        "finished_at": "2026-12-10T18:36:16.186981+05:30",
+        "accepted": 330,
+        "duplicates": 0,
+        "error_code": null
+      }
+    ]
+  },
+  "scientific_limits": {
+    "aqi_values_invented": false,
+    "aqi_alert_outcome": "waiting for eligible fresh AQI; no fictional event",
+    "station_observations_substituted": false,
+    "operational_model_promotion": false,
+    "email_or_push_sent": false
+  },
+  "restored_preview": "http://localhost:3000"
+}

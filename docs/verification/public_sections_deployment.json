@@ -1,0 +1,12 @@
+{
+  "url": "https://aerosense-ai-eight.vercel.app",
+  "deployment_id": "dpl_DDKTesifyZeZJQj4TZC8yahhwDiG",
+  "immutable_url": "https://aerosense-lyn9ja2f2-resume-projects3.vercel.app",
+  "state": "READY",
+  "target": "production",
+  "research_models": 6,
+  "test_metrics": 24,
+  "cloud_backend_hosted": false,
+  "browser_alerts": "on-demand only",
+  "cloud_login": "not configured"
+}

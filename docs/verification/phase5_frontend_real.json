@@ -1,0 +1,24 @@
+{
+  "verified_at": "2026-12-10T12:01:02.260Z",
+  "mode": "real_local_api_read_only",
+  "backend_ready": "ready",
+  "location": {
+    "id": "2182beeb-216e-4664-9610-bfd1854fcd09",
+    "name": "New Delhi"
+  },
+  "current_status": "partial",
+  "source_kind": "modelled_estimate",
+  "measurement_count": 6,
+  "weather_count": 6,
+  "aqi": null,
+  "model_count_pm25_24h": 3,
+  "test_metric_count_pm25_24h": 12,
+  "browser_errors": [],
+  "screenshots": [
+    "phase5_dashboard_dark.png",
+    "phase5_dashboard_light.png",
+    "phase5_models.png",
+    "phase5_landing.png",
+    "phase5_dashboard_mobile.png"
+  ]
+}

@@ -1,0 +1,2 @@
+# Reproducible Python 3.12 environment, including verification tools.
+-r requirements.lock.txt

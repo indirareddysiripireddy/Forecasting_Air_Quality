@@ -1,0 +1,395 @@
+{
+  "verified_at": "2026-12-10T10:24:38.619606+00:00",
+  "location_id": "2182beeb-216e-4664-9610-bfd1854fcd09",
+  "location": {
+    "name": "New Delhi",
+    "country_code": "IN",
+    "region": "National Capital Territory of Delhi",
+    "latitude": 28.62137,
+    "longitude": 77.2148,
+    "timezone": "Asia/Kolkata",
+    "geocoder_ref": "open_meteo:1261481",
+    "id": "2182beeb-216e-4664-9610-bfd1854fcd09"
+  },
+  "database_counts": {
+    "locations": 1,
+    "monitoring_stations": 0,
+    "air_quality_observations": 211,
+    "weather_observations": 177,
+    "forecast_runs": 4,
+    "forecast_records": 1287,
+    "ingestion_runs": 10,
+    "model_versions": 0,
+    "aqi_results": 0,
+    "users": 0,
+    "jobs": 2
+  },
+  "ingestion_runs": [
+    {
+      "code": "open_meteo_weather",
+      "status": "succeeded",
+      "accepted_count": 216,
+      "duplicate_count": 0,
+      "error_code": null,
+      "details": {
+        "kinds": [
+          "external_forecast",
+          "modelled_estimate"
+        ],
+        "metadata": {
+          "product": "weather_forecast",
+          "latitude": 28.646748,
+          "longitude": 77.17218,
+          "issued_at_status": "not_supplied_by_endpoint",
+          "hourly_values_are_aqi_windows": false
+        },
+        "cache_hit": false,
+        "parameters": {
+          "past_days": "1",
+          "forecast_hours": "72"
+        },
+        "payload_hash": "e5aff69f914d2a4cad99e2cad233cc08beb36130f637c62ae33bafe2d93d5c69",
+        "retrieved_at": "2026-12-10T10:15:00.492498+00:00"
+      }
+    },
+    {
+      "code": "open_meteo_air_quality",
+      "status": "succeeded",
+      "accepted_count": 432,
+      "duplicate_count": 0,
+      "error_code": null,
+      "details": {
+        "kinds": [
+          "external_forecast",
+          "modelled_estimate"
+        ],
+        "metadata": {
+          "product": "cams_global",
+          "latitude": 28.599998,
+          "longitude": 77.20001,
+          "issued_at_status": "not_supplied_by_endpoint",
+          "hourly_values_are_aqi_windows": false
+        },
+        "cache_hit": false,
+        "parameters": {
+          "past_days": "1",
+          "forecast_hours": "72"
+        },
+        "payload_hash": "7056b7cec98424bad42313ed751c02a46d19e6f395fc8e48e18bc4fbea7f8848",
+        "retrieved_at": "2026-12-10T10:15:01.092349+00:00"
+      }
+    },
+    {
+      "code": "open_meteo_air_quality",
+      "status": "succeeded",
+      "accepted_count": 0,
+      "duplicate_count": 432,
+      "error_code": null,
+      "details": {
+        "kinds": [
+          "external_forecast",
+          "modelled_estimate"
+        ],
+        "metadata": {
+          "product": "cams_global",
+          "latitude": 28.599998,
+          "longitude": 77.20001,
+          "issued_at_status": "not_supplied_by_endpoint",
+          "hourly_values_are_aqi_windows": false
+        },
+        "cache_hit": true,
+        "parameters": {
+          "past_days": "1",
+          "forecast_hours": "72"
+        },
+        "payload_hash": "7056b7cec98424bad42313ed751c02a46d19e6f395fc8e48e18bc4fbea7f8848",
+        "retrieved_at": "2026-12-10T10:15:01.092349+00:00"
+      }
+    },
+    {
+      "code": "open_meteo_weather_archive",
+      "status": "succeeded",
+      "accepted_count": 72,
+      "duplicate_count": 0,
+      "error_code": null,
+      "details": {
+        "kinds": [
+          "modelled_estimate"
+        ],
+        "metadata": {
+          "product": "weather_reanalysis",
+          "latitude": 28.646748,
+          "longitude": 77.17218,
+          "issued_at_status": "not_supplied_by_endpoint",
+          "hourly_values_are_aqi_windows": false
+        },
+        "cache_hit": false,
+        "parameters": {
+          "end": "2026-12-01",
+          "start": "2026-12-01",
+          "past_days": "1",
+          "forecast_hours": "72"
+        },
+        "payload_hash": "8aefb43495c5cc916e971d158f7bdf1edd0d8f74801ff92236a0cd66be17ed0d",
+        "retrieved_at": "2026-12-10T10:15:24.413326+00:00"
+      }
+    },
+    {
+      "code": "openaq",
+      "status": "failed",
+      "accepted_count": 0,
+      "duplicate_count": 0,
+      "error_code": "PROVIDER_NOT_CONFIGURED",
+      "details": {
+        "message": "OpenAQ requires a configured API key",
+        "parameters": {},
+        "retry_after_seconds": null
+      }
+    },
+    {
+      "code": "cpcb",
+      "status": "failed",
+      "accepted_count": 0,
+      "duplicate_count": 0,
+      "error_code": "CPCB_METADATA_REQUIRED",
+      "details": {
+        "message": "CPCB ingestion needs a verified official concentration/unit manifest",
+        "parameters": {},
+        "retry_after_seconds": null
+      }
+    },
+    {
+      "code": "open_meteo_air_quality",
+      "status": "succeeded",
+      "accepted_count": 637,
+      "duplicate_count": 5,
+      "error_code": null,
+      "details": {
+        "kinds": [
+          "external_forecast",
+          "modelled_estimate"
+        ],
+        "metadata": {
+          "product": "cams_global",
+          "latitude": 28.599998,
+          "longitude": 77.20001,
+          "issued_at_status": "not_supplied_by_endpoint",
+          "forecast_horizon_reference": "retrieval_time_not_provider_issue_time",
+          "hourly_values_are_aqi_windows": false
+        },
+        "cache_hit": false,
+        "parameters": {
+          "past_days": "1",
+          "forecast_hours": "72"
+        },
+        "payload_hash": "4910c0f11cdc09eef5ae7e7926a45e0d468070c9f2ab55b0387a87fa1a143a56",
+        "retrieved_at": "2026-12-10T10:19:17.080128+00:00"
+      }
+    },
+    {
+      "code": "open_meteo_weather",
+      "status": "succeeded",
+      "accepted_count": 318,
+      "duplicate_count": 3,
+      "error_code": null,
+      "details": {
+        "kinds": [
+          "external_forecast",
+          "modelled_estimate"
+        ],
+        "metadata": {
+          "product": "weather_forecast",
+          "latitude": 28.646748,
+          "longitude": 77.17218,
+          "issued_at_status": "not_supplied_by_endpoint",
+          "forecast_horizon_reference": "retrieval_time_not_provider_issue_time",
+          "hourly_values_are_aqi_windows": false
+        },
+        "cache_hit": false,
+        "parameters": {
+          "past_days": "1",
+          "forecast_hours": "72"
+        },
+        "payload_hash": "9baade68e69b9904b4f40d1f5eeb78e1a6c950cbf2ff46a88f9e267153ed6d69",
+        "retrieved_at": "2026-12-10T10:19:23.690598+00:00"
+      }
+    },
+    {
+      "code": "open_meteo_air_quality",
+      "status": "succeeded",
+      "accepted_count": 0,
+      "duplicate_count": 642,
+      "error_code": null,
+      "details": {
+        "kinds": [
+          "external_forecast",
+          "modelled_estimate"
+        ],
+        "metadata": {
+          "product": "cams_global",
+          "latitude": 28.599998,
+          "longitude": 77.20001,
+          "issued_at_status": "not_supplied_by_endpoint",
+          "forecast_horizon_reference": "retrieval_time_not_provider_issue_time",
+          "hourly_values_are_aqi_windows": false
+        },
+        "cache_hit": true,
+        "parameters": {
+          "past_days": "1",
+          "forecast_hours": "72"
+        },
+        "payload_hash": "4910c0f11cdc09eef5ae7e7926a45e0d468070c9f2ab55b0387a87fa1a143a56",
+        "retrieved_at": "2026-12-10T10:19:17.080128+00:00"
+      }
+    },
+    {
+      "code": "open_meteo_weather",
+      "status": "succeeded",
+      "accepted_count": 0,
+      "duplicate_count": 321,
+      "error_code": null,
+      "details": {
+        "kinds": [
+          "external_forecast",
+          "modelled_estimate"
+        ],
+        "metadata": {
+          "product": "weather_forecast",
+          "latitude": 28.646748,
+          "longitude": 77.17218,
+          "issued_at_status": "not_supplied_by_endpoint",
+          "forecast_horizon_reference": "retrieval_time_not_provider_issue_time",
+          "hourly_values_are_aqi_windows": false
+        },
+        "cache_hit": true,
+        "parameters": {
+          "past_days": "1",
+          "forecast_hours": "72"
+        },
+        "payload_hash": "9baade68e69b9904b4f40d1f5eeb78e1a6c950cbf2ff46a88f9e267153ed6d69",
+        "retrieved_at": "2026-12-10T10:19:23.690598+00:00"
+      }
+    }
+  ],
+  "http_checks": {
+    "readiness": {
+      "status": "ready",
+      "database": "reachable"
+    },
+    "modelled_current_count": 6,
+    "station_current_status": "unavailable",
+    "external_air_forecast_points": 72,
+    "external_weather_forecast_points": 72,
+    "source_issued_at": null,
+    "aqi": null,
+    "osm_geojson_station_count": 0
+  },
+  "source_statuses": [
+    {
+      "code": "open_meteo_air_quality",
+      "name": "Open-Meteo / CAMS global air quality",
+      "source_url": "https://open-meteo.com/en/docs/air-quality-api",
+      "license_url": "https://open-meteo.com/en/terms",
+      "attribution": "Open-Meteo; CAMS global atmospheric composition forecasts (Copernicus Atmosphere Monitoring Service)",
+      "configured": true,
+      "capabilities": [
+        "modelled_estimate",
+        "recent_history",
+        "external_forecast"
+      ],
+      "status": "succeeded",
+      "latest_ingestion_at": "2026-12-10T10:19:19.825079Z",
+      "error_code": null
+    },
+    {
+      "code": "open_meteo_weather",
+      "name": "Open-Meteo weather models",
+      "source_url": "https://open-meteo.com/en/docs",
+      "license_url": "https://open-meteo.com/en/terms",
+      "attribution": "Weather data by Open-Meteo and its documented upstream weather models",
+      "configured": true,
+      "capabilities": [
+        "modelled_estimate",
+        "recent_history",
+        "external_forecast"
+      ],
+      "status": "succeeded",
+      "latest_ingestion_at": "2026-12-10T10:19:24.851184Z",
+      "error_code": null
+    },
+    {
+      "code": "open_meteo_weather_archive",
+      "name": "Open-Meteo historical weather reanalysis",
+      "source_url": "https://open-meteo.com/en/docs/historical-weather-api",
+      "license_url": "https://open-meteo.com/en/terms",
+      "attribution": "Open-Meteo historical weather; ERA5/ERA5-Land/IFS product metadata retained per request",
+      "configured": true,
+      "capabilities": [
+        "modelled_estimate",
+        "history"
+      ],
+      "status": "succeeded",
+      "latest_ingestion_at": "2026-12-10T10:15:24.696633Z",
+      "error_code": null
+    },
+    {
+      "code": "openaq",
+      "name": "OpenAQ / upstream monitoring providers",
+      "source_url": "https://docs.openaq.org/",
+      "license_url": "https://docs.openaq.org/about/terms",
+      "attribution": "OpenAQ and upstream owner/provider; station-specific licensing retained in source metadata",
+      "configured": false,
+      "capabilities": [
+        "station_observation",
+        "history"
+      ],
+      "status": "failed",
+      "latest_ingestion_at": "2026-12-10T10:15:31.533192Z",
+      "error_code": "PROVIDER_NOT_CONFIGURED"
+    },
+    {
+      "code": "cpcb",
+      "name": "CPCB official dataset",
+      "source_url": "https://data.gov.in/resource/real-time-air-quality-index-various-locations",
+      "license_url": "https://www.data.gov.in/government-open-data-license-india",
+      "attribution": "Central Pollution Control Board, Government of India; official dataset metadata retained",
+      "configured": false,
+      "capabilities": [
+        "station_observation",
+        "history"
+      ],
+      "status": "failed",
+      "latest_ingestion_at": "2026-12-10T10:15:31.549551Z",
+      "error_code": "CPCB_METADATA_REQUIRED"
+    }
+  ],
+  "note": "Actual external provider results and database/API verification. No station observations or ML predictions are claimed.",
+  "data_kind_counts": {
+    "air_quality_observations": {
+      "modelled_estimate": 211
+    },
+    "weather_observations": {
+      "modelled_estimate": 177
+    }
+  },
+  "job_states": [
+    {
+      "kind": "environment_ingestion",
+      "status": "succeeded",
+      "attempts": 1,
+      "last_error": null
+    },
+    {
+      "kind": "environment_ingestion",
+      "status": "succeeded",
+      "attempts": 1,
+      "last_error": null
+    }
+  ],
+  "pytest": {
+    "passed": 86,
+    "warnings": 0,
+    "skipped": 0,
+    "duration_seconds": 16.27
+  }
+}

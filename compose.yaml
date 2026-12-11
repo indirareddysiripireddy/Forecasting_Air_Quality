@@ -1,0 +1,119 @@
+# LOCAL DEMONSTRATION ONLY. Explicit --env-file .env.docker; never use the native .env.
+name: aerosense-demo
+
+x-backend: &backend
+  image: aerosense-backend:local
+  build:
+    context: .
+    dockerfile: backend/Dockerfile
+  init: true
+  restart: unless-stopped
+  read_only: true
+  tmpfs:
+    - /tmp:rw,noexec,nosuid,size=128m
+  security_opt:
+    - no-new-privileges:true
+  cap_drop: [ALL]
+  stop_grace_period: 60s
+  environment: &backend-env
+    # HTTP loopback and private non-TLS DB: intentionally not APP_ENV=production.
+    APP_ENV: development
+    DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-aerosense}:${POSTGRES_PASSWORD:?Generate .env.docker first}@db:5432/${POSTGRES_DB:-aerosense}
+    JWT_SIGNING_SECRET: ${JWT_SIGNING_SECRET:?Generate .env.docker first}
+    ML_ARTIFACT_SIGNING_SECRET: ${ML_ARTIFACT_SIGNING_SECRET:?Generate .env.docker first}
+    CORS_ORIGINS: http://localhost:${WEB_PORT:-3000},http://127.0.0.1:${WEB_PORT:-3000}
+    LOG_LEVEL: INFO
+    DISPLAY_TIMEZONE: Asia/Kolkata
+    DB_POOL_SIZE: "3"
+    DB_CONNECT_TIMEOUT: "3"
+    MAX_REQUEST_BYTES: "65536"
+    AUTH_CONCURRENCY: "4"
+    OPENAQ_API_KEY: ${OPENAQ_API_KEY:-}
+    CPCB_API_KEY: ${CPCB_API_KEY:-}
+    ML_DATASET_ROOT: /app/ml/datasets/processed
+    MODEL_ARTIFACT_ROOT: /app/ml/saved_models
+    ML_THREADS: "2"
+  depends_on:
+    db:
+      condition: service_healthy
+    migrate:
+      condition: service_completed_successfully
+
+services:
+  db:
+    image: postgres:16-bookworm
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-aerosense}
+      POSTGRES_USER: ${POSTGRES_USER:-aerosense}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Generate .env.docker first}
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256
+      TZ: UTC
+    # No published database port. Native development data is never mounted here.
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 15s
+  migrate:
+    <<: *backend
+    restart: "no"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      disable: true
+    command: [python, -m, alembic, -c, backend/alembic.ini, upgrade, head]
+  api:
+    <<: *backend
+    ports:
+      - 127.0.0.1:${API_PORT:-8000}:8000
+    volumes:
+      - model_artifacts:/app/ml/saved_models:ro
+      - datasets:/app/ml/datasets:ro
+  ingestion-worker:
+    <<: *backend
+    command: [python, -m, app.workers.ingestion]
+    healthcheck:
+      disable: true
+  alert-worker:
+    <<: *backend
+    command: [python, -m, app.workers.alerts]
+    healthcheck:
+      disable: true
+  ml-worker:
+    <<: *backend
+    command: [python, -m, app.ml.worker]
+    volumes:
+      - model_artifacts:/app/ml/saved_models
+      - datasets:/app/ml/datasets
+    healthcheck:
+      disable: true
+  frontend:
+    image: aerosense-frontend:local
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+      args:
+        BACKEND_API_URL: http://api:8000
+    init: true
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      - 127.0.0.1:${WEB_PORT:-3000}:3000
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  postgres_data:
+  datasets:
+  model_artifacts:

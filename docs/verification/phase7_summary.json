@@ -1,0 +1,48 @@
+{
+  "verified_at": "2026-12-10T14:43:06.702152+00:00",
+  "phase": 7,
+  "backend": {
+    "passed": 147,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 116.56
+  },
+  "frontend_unit": {
+    "passed": 28,
+    "failed": 0
+  },
+  "browser_production": {
+    "startTime": "2026-12-10T14:38:59.371Z",
+    "duration": 107947.637,
+    "expected": 15,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "real_data_workflows": {
+    "passed": 9,
+    "failed": 0,
+    "seconds": 48.8,
+    "environmental_api_mocks": false
+  },
+  "api_operations": {
+    "total": 45,
+    "requested": 45,
+    "successful_response": 45
+  },
+  "dependency_known_vulnerabilities": 0,
+  "configured_secret_findings": 0,
+  "production_build": "passed",
+  "typecheck_lint_format": "passed",
+  "migrations": "0007 upgraded, disposable 0006 downgrade/reupgrade verified",
+  "phase8_started": false,
+  "release_gates": [
+    "official AQI methodology and eligible windows",
+    "station-ground-truth and point-in-time operational model validation",
+    "configured OpenAQ/CPCB access",
+    "verified-address/recovery/consent and email/push delivery",
+    "HTTPS, private database, secrets, distributed ingress limits",
+    "backup/restore, operational restart/rollback and load testing",
+    "manual assistive-device and Safari/Firefox coverage"
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "base": "https://aerosense-ai-eight.vercel.app",
+  "results": [
+    {
+      "path": "/",
+      "status": 200,
+      "title": "Understand the Air.Predict the Future."
+    },
+    {
+      "path": "/dashboard",
+      "status": 200,
+      "title": "Real-Time Air Quality Dashboard."
+    },
+    {
+      "path": "/explore",
+      "status": 200,
+      "title": "Location Explorer & Station Map."
+    },
+    {
+      "path": "/forecast",
+      "status": 200,
+      "title": "Air Quality Forecasting."
+    },
+    {
+      "path": "/models",
+      "status": 200,
+      "title": "Machine Learning Model Comparison."
+    },
+    {
+      "path": "/analytics",
+      "status": 200,
+      "title": "Historical Air Quality Analytics."
+    },
+    {
+      "path": "/health",
+      "status": 200,
+      "title": "Public Health Advisory System."
+    },
+    {
+      "path": "/insights",
+      "status": 200,
+      "title": "Explainable AI Pollution Insights."
+    },
+    {
+      "path": "/alerts",
+      "status": 200,
+      "title": "Pollution Alerts & Threshold Rules."
+    },
+    {
+      "path": "/account",
+      "status": 200,
+      "title": "Your workspace, your way."
+    },
+    {
+      "path": "/admin",
+      "status": 200,
+      "title": "System Operations & Admin Console."
+    }
+  ],
+  "uncaught_page_errors": [],
+  "osm_tiles_blocked_in_automation": true
+}

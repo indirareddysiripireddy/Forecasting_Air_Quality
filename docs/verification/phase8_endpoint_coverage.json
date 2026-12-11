@@ -1,0 +1,448 @@
+{
+  "recorded_at": "2026-12-10T15:30:29.791355+00:00",
+  "pytest_exit_status": 0,
+  "operations": [
+    {
+      "method": "DELETE",
+      "path": "/api/v1/alerts/{rule_id}",
+      "statuses": {
+        "204": 2,
+        "404": 1
+      },
+      "requested": true,
+      "success_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/audit",
+      "statuses": {
+        "200": 1
+      },
+      "requested": true,
+      "success_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/ingestion-status",
+      "statuses": {
+        "200": 1,
+        "401": 1,
+        "403": 1
+      },
+      "requested": true,
+      "success_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/jobs/{job_id}",
+      "statuses": {
+        "200": 1
+      },
+      "requested": true,
+      "success_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/system-status",
+      "statuses": {
+        "200": 2,
+        "403": 2
+      },
+      "requested": true,
+      "success_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/training-runs",
+      "statuses": {
+        "200": 1
+      },
+      "requested": true,
+      "success_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/air-quality/current",
+      "statuses": {
+        "200": 10,
+        "400": 1,
+        "404": 2,
+        "422": 3
+      },
+      "requested": true,
+      "success_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/air-quality/history",
+      "statuses": {
+        "200": 4
+      },
+      "requested": true,
+      "success_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/air-quality/locations",
+      "statuses": {
+        "200": 2,
+        "400": 1,
+        "422": 2
+      },
+      "requested": true,
+      "success_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/air-quality/stations",
+      "statuses": {
+        "200": 1,
+        "422": 1
+      },
+      "requested": true,
+      "success_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/alerts",
+      "statuses": {
+        "200": 3,
+        "401": 11
+      },
+      "requested": true,
+      "success_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/alerts/history",
+      "statuses": {
+        "200": 4
+      },
+      "requested": true,
+      "success_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/forecast/hourly",
+      "statuses": {
+        "200": 1
+      },
+      "requested": true,
+      "success_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/forecast/model",
+      "statuses": {
+        "200": 4
+      },
+      "requested": true,
+      "success_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/geography/map-config",
+      "statuses": {
+        "200": 1
+      },
+      "requested": true,
+      "success_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/geography/stations.geojson",
+      "statuses": {
+        "200": 1
+      },
+      "requested": true,
+      "success_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/health",
+      "statuses": {
+        "200": 2
+      },
+      "requested": true,
+      "success_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/health/ready",
+      "statuses": {
+        "200": 1,
+        "503": 1
+      },
+      "requested": true,
+      "success_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/locations/search",
+      "statuses": {
+        "200": 1
+      },
+      "requested": true,
+      "success_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/locations/{location_id}/refresh-status",
+      "statuses": {
+        "200": 1,
+        "404": 1
+      },
+      "requested": true,
+      "success_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/models",
+      "statuses": {
+        "200": 3,
+        "422": 1,
+        "429": 1,
+        "500": 1
+      },
+      "requested": true,
+      "success_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/models/metrics",
+      "statuses": {
+        "200": 1
+      },
+      "requested": true,
+      "success_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/models/{version}/explanations",
+      "statuses": {
+        "200": 1
+      },
+      "requested": true,
+      "success_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/models/{version}/monitoring",
+      "statuses": {
+        "200": 1
+      },
+      "requested": true,
+      "success_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/models/{version}/predictions",
+      "statuses": {
+        "200": 1
+      },
+      "requested": true,
+      "success_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/models/{version}/report",
+      "statuses": {
+        "200": 1
+      },
+      "requested": true,
+      "success_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sources",
+      "statuses": {
+        "200": 1
+      },
+      "requested": true,
+      "success_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/users/me",
+      "statuses": {
+        "200": 1
+      },
+      "requested": true,
+      "success_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/users/me/preferences",
+      "statuses": {
+        "200": 2,
+        "401": 1
+      },
+      "requested": true,
+      "success_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/weather/history",
+      "statuses": {
+        "200": 1
+      },
+      "requested": true,
+      "success_response": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/admin/models/{version}",
+      "statuses": {
+        "200": 1,
+        "409": 1
+      },
+      "requested": true,
+      "success_response": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/alerts/{rule_id}",
+      "statuses": {
+        "200": 1,
+        "404": 1
+      },
+      "requested": true,
+      "success_response": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/users/me",
+      "statuses": {
+        "200": 1,
+        "422": 1
+      },
+      "requested": true,
+      "success_response": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/users/me/preferences",
+      "statuses": {
+        "200": 1,
+        "404": 1,
+        "422": 1
+      },
+      "requested": true,
+      "success_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/ingestion-jobs",
+      "statuses": {
+        "202": 2,
+        "403": 1,
+        "409": 1
+      },
+      "requested": true,
+      "success_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/training-jobs",
+      "statuses": {
+        "202": 2,
+        "403": 1
+      },
+      "requested": true,
+      "success_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/alerts",
+      "statuses": {
+        "201": 7,
+        "422": 6
+      },
+      "requested": true,
+      "success_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/alerts/evaluate",
+      "statuses": {
+        "200": 7
+      },
+      "requested": true,
+      "success_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "statuses": {
+        "200": 28,
+        "401": 1,
+        "413": 1,
+        "422": 22,
+        "429": 1,
+        "503": 1
+      },
+      "requested": true,
+      "success_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/logout",
+      "statuses": {
+        "204": 1
+      },
+      "requested": true,
+      "success_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/refresh",
+      "statuses": {
+        "200": 1,
+        "401": 1,
+        "403": 1
+      },
+      "requested": true,
+      "success_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/register",
+      "statuses": {
+        "201": 28,
+        "409": 1
+      },
+      "requested": true,
+      "success_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/locations/resolve",
+      "statuses": {
+        "201": 2
+      },
+      "requested": true,
+      "success_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/locations/{location_id}/refresh",
+      "statuses": {
+        "202": 2
+      },
+      "requested": true,
+      "success_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/predictions",
+      "statuses": {
+        "200": 1
+      },
+      "requested": true,
+      "success_response": true
+    }
+  ],
+  "total": 45,
+  "requested": 45,
+  "success_response": 45
+}

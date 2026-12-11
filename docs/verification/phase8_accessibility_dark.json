@@ -1,0 +1,46 @@
+[
+  {
+    "path": "/",
+    "violations": []
+  },
+  {
+    "path": "/dashboard",
+    "violations": []
+  },
+  {
+    "path": "/explore",
+    "violations": []
+  },
+  {
+    "path": "/forecast",
+    "violations": []
+  },
+  {
+    "path": "/models",
+    "violations": []
+  },
+  {
+    "path": "/analytics",
+    "violations": []
+  },
+  {
+    "path": "/health",
+    "violations": []
+  },
+  {
+    "path": "/insights",
+    "violations": []
+  },
+  {
+    "path": "/alerts",
+    "violations": []
+  },
+  {
+    "path": "/account",
+    "violations": []
+  },
+  {
+    "path": "/admin",
+    "violations": []
+  }
+]

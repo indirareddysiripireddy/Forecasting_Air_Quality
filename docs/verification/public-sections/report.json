@@ -1,0 +1,84 @@
+{
+  "base": "http://127.0.0.1:3002",
+  "checked_at": "2026-12-11T05:48:36.400Z",
+  "pages": [
+    {
+      "path": "/",
+      "status": 200,
+      "desktopOverflow": false,
+      "mobileOverflow": false,
+      "accessibility": []
+    },
+    {
+      "path": "/dashboard",
+      "status": 200,
+      "desktopOverflow": false,
+      "mobileOverflow": false,
+      "accessibility": []
+    },
+    {
+      "path": "/explore",
+      "status": 200,
+      "desktopOverflow": false,
+      "mobileOverflow": false,
+      "accessibility": []
+    },
+    {
+      "path": "/forecast",
+      "status": 200,
+      "desktopOverflow": false,
+      "mobileOverflow": false,
+      "accessibility": []
+    },
+    {
+      "path": "/models",
+      "status": 200,
+      "desktopOverflow": false,
+      "mobileOverflow": false,
+      "accessibility": []
+    },
+    {
+      "path": "/analytics",
+      "status": 200,
+      "desktopOverflow": false,
+      "mobileOverflow": false,
+      "accessibility": []
+    },
+    {
+      "path": "/health",
+      "status": 200,
+      "desktopOverflow": false,
+      "mobileOverflow": false,
+      "accessibility": []
+    },
+    {
+      "path": "/insights",
+      "status": 200,
+      "desktopOverflow": false,
+      "mobileOverflow": false,
+      "accessibility": []
+    },
+    {
+      "path": "/alerts",
+      "status": 200,
+      "desktopOverflow": false,
+      "mobileOverflow": false,
+      "accessibility": []
+    },
+    {
+      "path": "/account",
+      "status": 200,
+      "desktopOverflow": false,
+      "mobileOverflow": false,
+      "accessibility": []
+    },
+    {
+      "path": "/admin",
+      "status": 200,
+      "desktopOverflow": false,
+      "mobileOverflow": false,
+      "accessibility": []
+    }
+  ],
+  "pageErrors": []
+}

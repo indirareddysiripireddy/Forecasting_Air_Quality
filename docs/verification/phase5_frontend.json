@@ -1,0 +1,51 @@
+{
+  "phase": 5,
+  "verified_at": "2026-12-10T12:04:13.650568+00:00",
+  "scope": "frontend components and page foundation; Phase 6 not started",
+  "versions": {
+    "leaflet": "1.9.4",
+    "lucide-react": "1.89.0",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "recharts": "3.11.3"
+  },
+  "checks": {
+    "typescript_strict": "passed",
+    "eslint": "passed, no warnings",
+    "prettier": "passed",
+    "vitest": {
+      "files": 2,
+      "passed": 17,
+      "failed": 0
+    },
+    "playwright": {
+      "journeys": 9,
+      "passed": 9,
+      "failed": 0,
+      "desktop_viewport": [
+        1280,
+        720
+      ],
+      "mobile_viewport": [
+        390,
+        844
+      ],
+      "fixture_policy": "explicit test-only intercepted network responses; no production seeds",
+      "external_map_tiles": "blocked during automated tests"
+    },
+    "next_production_build": "passed; all eleven requested routes prerendered",
+    "real_api_smoke": "see phase5_frontend_real.json",
+    "visual_review": "dark/light desktop, landing and mobile screenshots inspected"
+  },
+  "runtime_demo_fixtures": false,
+  "backend_changed": false,
+  "database_migrations_added": false,
+  "phase6_started": false,
+  "limitations": [
+    "AQI/categories unavailable without eligible backend data",
+    "Advisory generation and alert writes/delivery unavailable",
+    "Appearance/location/source preferences are browser-local",
+    "Full accessibility and performance audit remains pending"
+  ]
+}

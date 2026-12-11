@@ -1,0 +1,107 @@
+{
+  "container_execution": false,
+  "providers": {
+    "open_meteo_air_quality": {
+      "id": "0a1fe777-b51a-4d9a-bf2e-f4d61fa40a0d",
+      "status": "succeeded",
+      "read_count": 1968,
+      "accepted_count": 432,
+      "rejected_count": 0,
+      "duplicate_count": 1536,
+      "error_code": null,
+      "details": {
+        "parameters": {
+          "past_days": "10",
+          "forecast_hours": "72"
+        },
+        "cache_hit": false,
+        "retrieved_at": "2026-12-10T15:37:52.336094+00:00",
+        "payload_hash": "002c93f01d0b9a319e894dce61bb48f259a8ce418f3b9429ecf16dc428cbd946",
+        "metadata": {
+          "latitude": 28.599998,
+          "longitude": 77.20001,
+          "product": "cams_global",
+          "issued_at_status": "not_supplied_by_endpoint",
+          "hourly_values_are_aqi_windows": false,
+          "forecast_horizon_reference": "retrieval_time_not_provider_issue_time"
+        },
+        "kinds": [
+          "external_forecast",
+          "modelled_estimate"
+        ]
+      }
+    },
+    "open_meteo_weather": {
+      "id": "8b2639d0-2d66-44b9-8030-266fda56d611",
+      "status": "succeeded",
+      "read_count": 984,
+      "accepted_count": 216,
+      "rejected_count": 0,
+      "duplicate_count": 768,
+      "error_code": null,
+      "details": {
+        "parameters": {
+          "past_days": "10",
+          "forecast_hours": "72"
+        },
+        "cache_hit": false,
+        "retrieved_at": "2026-12-10T15:37:58.164745+00:00",
+        "payload_hash": "e66e5516e02917905908e0a045744d10e795dc5312625e60b8aee58a539b281e",
+        "metadata": {
+          "latitude": 28.646748,
+          "longitude": 77.17218,
+          "product": "weather_forecast",
+          "issued_at_status": "not_supplied_by_endpoint",
+          "hourly_values_are_aqi_windows": false,
+          "forecast_horizon_reference": "retrieval_time_not_provider_issue_time"
+        },
+        "kinds": [
+          "external_forecast",
+          "modelled_estimate"
+        ]
+      }
+    }
+  },
+  "prediction": {
+    "status": "available",
+    "kind": "ml_prediction",
+    "forecast_run_id": "8903a677-742f-4896-8094-bb47af163999",
+    "forecast_record_id": "0b164d6c-804c-427b-858c-290947a2deb6",
+    "location_id": "2182beeb-216e-4664-9610-bfd1854fcd09",
+    "model_version": "ca8a798d32e5a9f8124a-random_forest",
+    "algorithm": "random_forest",
+    "issued_at": "2026-12-10T15:38:00.780780+00:00",
+    "origin_at": "2026-12-10T15:00:00+00:00",
+    "lead_reference": "hourly_grid_origin",
+    "feature_cutoff_at": "2026-12-10T15:38:00.780780+00:00",
+    "valid_at": "2026-12-11T15:00:00+00:00",
+    "horizon_hours": 24,
+    "pollutant": "pm25",
+    "value": 95.3582831890332,
+    "unit": "\u00b5g/m\u00b3",
+    "training_target_kind": "modelled_estimate",
+    "evaluation_mode": "retrospective_research",
+    "experimental": true,
+    "quality_flags": [
+      "research_model_not_station_validated"
+    ],
+    "missing_features": [],
+    "aqi": {
+      "status": "unavailable",
+      "value": null,
+      "category": null,
+      "reason": "VERIFIED_HOURLY_AVERAGING_REQUIRED",
+      "standard": "CPCB_NAQI",
+      "profile": "CPCB_2014_TABLE_3_11_24H_CONSERVATIVE_V1",
+      "authority_url": "https://airquality.cpcb.gov.in/ccr_docs/FINAL-REPORT_AQI_.pdf",
+      "sub_indices": {}
+    },
+    "cached": false,
+    "limitations": [
+      "No prediction interval is claimed.",
+      "Research models forecast modelled concentrations; station-ground-truth accuracy is unverified."
+    ]
+  },
+  "inference_status": "passed",
+  "pending_ml_jobs": 0
+}

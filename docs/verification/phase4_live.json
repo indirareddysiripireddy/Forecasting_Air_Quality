@@ -1,0 +1,850 @@
+{
+  "verified_at": "2026-12-10T11:16:40.727330+00:00",
+  "api_version": "0.4.0",
+  "location_id": "2182beeb-216e-4664-9610-bfd1854fcd09",
+  "dataset_version_id": "d2f4a0a9-c36f-45a1-bf64-50585f536800",
+  "database_counts": {
+    "dataset_versions": 1,
+    "training_runs": 57,
+    "model_versions": 57,
+    "model_evaluation_metrics": 684,
+    "prediction_scores": 0,
+    "model_monitoring_runs": 1,
+    "users": 0,
+    "monitoring_stations": 0,
+    "aqi_results": 0,
+    "jobs": 3
+  },
+  "active_operational_models": 0,
+  "default_forecast": {
+    "data": null,
+    "meta": {
+      "request_id": "72e15c0c-6409-4926-9b63-7df2ef0e68da",
+      "generated_at": "2026-12-10T11:16:24.170771Z",
+      "status": "unavailable",
+      "next_cursor": null,
+      "warnings": [
+        "NO_ELIGIBLE_OPERATIONAL_MODEL"
+      ]
+    }
+  },
+  "experimental_predictions": {
+    "data": {
+      "predictions": [
+        {
+          "status": "available",
+          "kind": "ml_prediction",
+          "forecast_run_id": "6cf0d1d6-71e9-45ab-a4fa-640ef7f2242b",
+          "forecast_record_id": "82994cea-ae56-49af-a90a-b2ae6fcb7cca",
+          "location_id": "2182beeb-216e-4664-9610-bfd1854fcd09",
+          "model_version": "d533fd08854289b634a3-linear_regression",
+          "algorithm": "linear_regression",
+          "issued_at": "2026-12-10T11:16:24.180509Z",
+          "origin_at": "2026-12-10T11:00:00Z",
+          "lead_reference": "hourly_grid_origin",
+          "feature_cutoff_at": "2026-12-10T11:16:24.180509Z",
+          "valid_at": "2026-12-10T12:00:00Z",
+          "horizon_hours": 1,
+          "pollutant": "pm25",
+          "value": 27.913079223124562,
+          "unit": "\u00b5g/m\u00b3",
+          "training_target_kind": "modelled_estimate",
+          "evaluation_mode": "retrospective_research",
+          "experimental": true,
+          "quality_flags": [
+            "research_model_not_station_validated"
+          ],
+          "missing_features": [],
+          "aqi": {
+            "status": "unavailable",
+            "value": null,
+            "category": null,
+            "reason": "VERIFIED_HOURLY_AVERAGING_REQUIRED",
+            "standard": "CPCB_NAQI",
+            "profile": "CPCB_2014_TABLE_3_11_24H_CONSERVATIVE_V1",
+            "authority_url": "https://airquality.cpcb.gov.in/ccr_docs/FINAL-REPORT_AQI_.pdf",
+            "sub_indices": {}
+          },
+          "cached": false,
+          "limitations": [
+            "No prediction interval is claimed.",
+            "Research models forecast modelled concentrations; station-ground-truth accuracy is unverified."
+          ]
+        },
+        {
+          "status": "available",
+          "kind": "ml_prediction",
+          "forecast_run_id": "1869adf4-cf11-4850-8f57-64839cdd44ab",
+          "forecast_record_id": "d57aff6a-84b1-4eb7-a529-901806c57900",
+          "location_id": "2182beeb-216e-4664-9610-bfd1854fcd09",
+          "model_version": "1ba5923c5ec5d47fbe68-xgboost",
+          "algorithm": "xgboost",
+          "issued_at": "2026-12-10T11:16:24.180509Z",
+          "origin_at": "2026-12-10T11:00:00Z",
+          "lead_reference": "hourly_grid_origin",
+          "feature_cutoff_at": "2026-12-10T11:16:24.180509Z",
+          "valid_at": "2026-12-10T17:00:00Z",
+          "horizon_hours": 6,
+          "pollutant": "pm25",
+          "value": 105.27143859863281,
+          "unit": "\u00b5g/m\u00b3",
+          "training_target_kind": "modelled_estimate",
+          "evaluation_mode": "retrospective_research",
+          "experimental": true,
+          "quality_flags": [
+            "research_model_not_station_validated"
+          ],
+          "missing_features": [],
+          "aqi": {
+            "status": "unavailable",
+            "value": null,
+            "category": null,
+            "reason": "VERIFIED_HOURLY_AVERAGING_REQUIRED",
+            "standard": "CPCB_NAQI",
+            "profile": "CPCB_2014_TABLE_3_11_24H_CONSERVATIVE_V1",
+            "authority_url": "https://airquality.cpcb.gov.in/ccr_docs/FINAL-REPORT_AQI_.pdf",
+            "sub_indices": {}
+          },
+          "cached": false,
+          "limitations": [
+            "No prediction interval is claimed.",
+            "Research models forecast modelled concentrations; station-ground-truth accuracy is unverified."
+          ]
+        },
+        {
+          "status": "available",
+          "kind": "ml_prediction",
+          "forecast_run_id": "f0c45d3f-3e33-47b7-a000-77678a9f8a41",
+          "forecast_record_id": "978cdca9-1c7d-4da8-9904-a6760c057179",
+          "location_id": "2182beeb-216e-4664-9610-bfd1854fcd09",
+          "model_version": "2a91d5aaaab565657d20-random_forest",
+          "algorithm": "random_forest",
+          "issued_at": "2026-12-10T11:16:24.180509Z",
+          "origin_at": "2026-12-10T11:00:00Z",
+          "lead_reference": "hourly_grid_origin",
+          "feature_cutoff_at": "2026-12-10T11:16:24.180509Z",
+          "valid_at": "2026-12-10T23:00:00Z",
+          "horizon_hours": 12,
+          "pollutant": "pm25",
+          "value": 81.85722521586834,
+          "unit": "\u00b5g/m\u00b3",
+          "training_target_kind": "modelled_estimate",
+          "evaluation_mode": "retrospective_research",
+          "experimental": true,
+          "quality_flags": [
+            "research_model_not_station_validated"
+          ],
+          "missing_features": [],
+          "aqi": {
+            "status": "unavailable",
+            "value": null,
+            "category": null,
+            "reason": "VERIFIED_HOURLY_AVERAGING_REQUIRED",
+            "standard": "CPCB_NAQI",
+            "profile": "CPCB_2014_TABLE_3_11_24H_CONSERVATIVE_V1",
+            "authority_url": "https://airquality.cpcb.gov.in/ccr_docs/FINAL-REPORT_AQI_.pdf",
+            "sub_indices": {}
+          },
+          "cached": false,
+          "limitations": [
+            "No prediction interval is claimed.",
+            "Research models forecast modelled concentrations; station-ground-truth accuracy is unverified."
+          ]
+        },
+        {
+          "status": "available",
+          "kind": "ml_prediction",
+          "forecast_run_id": "9c2c8006-aba3-49f7-afeb-55098e8ffe82",
+          "forecast_record_id": "c6c5853d-5e8f-4e92-bc53-758bd6ae8c19",
+          "location_id": "2182beeb-216e-4664-9610-bfd1854fcd09",
+          "model_version": "ca8a798d32e5a9f8124a-random_forest",
+          "algorithm": "random_forest",
+          "issued_at": "2026-12-10T11:16:24.180509Z",
+          "origin_at": "2026-12-10T11:00:00Z",
+          "lead_reference": "hourly_grid_origin",
+          "feature_cutoff_at": "2026-12-10T11:16:24.180509Z",
+          "valid_at": "2026-12-11T11:00:00Z",
+          "horizon_hours": 24,
+          "pollutant": "pm25",
+          "value": 63.514842881814545,
+          "unit": "\u00b5g/m\u00b3",
+          "training_target_kind": "modelled_estimate",
+          "evaluation_mode": "retrospective_research",
+          "experimental": true,
+          "quality_flags": [
+            "research_model_not_station_validated"
+          ],
+          "missing_features": [],
+          "aqi": {
+            "status": "unavailable",
+            "value": null,
+            "category": null,
+            "reason": "VERIFIED_HOURLY_AVERAGING_REQUIRED",
+            "standard": "CPCB_NAQI",
+            "profile": "CPCB_2014_TABLE_3_11_24H_CONSERVATIVE_V1",
+            "authority_url": "https://airquality.cpcb.gov.in/ccr_docs/FINAL-REPORT_AQI_.pdf",
+            "sub_indices": {}
+          },
+          "cached": false,
+          "limitations": [
+            "No prediction interval is claimed.",
+            "Research models forecast modelled concentrations; station-ground-truth accuracy is unverified."
+          ]
+        },
+        {
+          "status": "available",
+          "kind": "ml_prediction",
+          "forecast_run_id": "1bdd3330-f3a4-43e5-ab38-bb82f013a5a6",
+          "forecast_record_id": "179b00ba-da33-4df4-8605-54ad98f3faf0",
+          "location_id": "2182beeb-216e-4664-9610-bfd1854fcd09",
+          "model_version": "dcce1df404ade2cb96af-xgboost",
+          "algorithm": "xgboost",
+          "issued_at": "2026-12-10T11:16:24.180509Z",
+          "origin_at": "2026-12-10T11:00:00Z",
+          "lead_reference": "hourly_grid_origin",
+          "feature_cutoff_at": "2026-12-10T11:16:24.180509Z",
+          "valid_at": "2026-12-12T11:00:00Z",
+          "horizon_hours": 48,
+          "pollutant": "pm25",
+          "value": 106.43553161621094,
+          "unit": "\u00b5g/m\u00b3",
+          "training_target_kind": "modelled_estimate",
+          "evaluation_mode": "retrospective_research",
+          "experimental": true,
+          "quality_flags": [
+            "research_model_not_station_validated"
+          ],
+          "missing_features": [],
+          "aqi": {
+            "status": "unavailable",
+            "value": null,
+            "category": null,
+            "reason": "VERIFIED_HOURLY_AVERAGING_REQUIRED",
+            "standard": "CPCB_NAQI",
+            "profile": "CPCB_2014_TABLE_3_11_24H_CONSERVATIVE_V1",
+            "authority_url": "https://airquality.cpcb.gov.in/ccr_docs/FINAL-REPORT_AQI_.pdf",
+            "sub_indices": {}
+          },
+          "cached": false,
+          "limitations": [
+            "No prediction interval is claimed.",
+            "Research models forecast modelled concentrations; station-ground-truth accuracy is unverified."
+          ]
+        },
+        {
+          "status": "available",
+          "kind": "ml_prediction",
+          "forecast_run_id": "2629de39-3411-4d73-bc0f-771a5d5134d5",
+          "forecast_record_id": "8d202a63-c813-4c13-ad47-365018f9bd69",
+          "location_id": "2182beeb-216e-4664-9610-bfd1854fcd09",
+          "model_version": "ad28fd195b1418999694-linear_regression",
+          "algorithm": "linear_regression",
+          "issued_at": "2026-12-10T11:16:24.180509Z",
+          "origin_at": "2026-12-10T11:00:00Z",
+          "lead_reference": "hourly_grid_origin",
+          "feature_cutoff_at": "2026-12-10T11:16:24.180509Z",
+          "valid_at": "2026-12-13T11:00:00Z",
+          "horizon_hours": 72,
+          "pollutant": "pm25",
+          "value": 0.0,
+          "unit": "\u00b5g/m\u00b3",
+          "training_target_kind": "modelled_estimate",
+          "evaluation_mode": "retrospective_research",
+          "experimental": true,
+          "quality_flags": [
+            "research_model_not_station_validated",
+            "nonnegative_clipping_applied"
+          ],
+          "missing_features": [],
+          "aqi": {
+            "status": "unavailable",
+            "value": null,
+            "category": null,
+            "reason": "VERIFIED_HOURLY_AVERAGING_REQUIRED",
+            "standard": "CPCB_NAQI",
+            "profile": "CPCB_2014_TABLE_3_11_24H_CONSERVATIVE_V1",
+            "authority_url": "https://airquality.cpcb.gov.in/ccr_docs/FINAL-REPORT_AQI_.pdf",
+            "sub_indices": {}
+          },
+          "cached": false,
+          "limitations": [
+            "No prediction interval is claimed.",
+            "Research models forecast modelled concentrations; station-ground-truth accuracy is unverified."
+          ]
+        },
+        {
+          "status": "available",
+          "kind": "ml_prediction",
+          "forecast_run_id": "784163eb-8c1e-41fa-a091-cb682b62b209",
+          "forecast_record_id": "c9d4553f-ac34-47c8-8ae9-01b5b27cfbc3",
+          "location_id": "2182beeb-216e-4664-9610-bfd1854fcd09",
+          "model_version": "c6e39fb58b1174236823-random_forest",
+          "algorithm": "random_forest",
+          "issued_at": "2026-12-10T11:16:24.180509Z",
+          "origin_at": "2026-12-10T11:00:00Z",
+          "lead_reference": "hourly_grid_origin",
+          "feature_cutoff_at": "2026-12-10T11:16:24.180509Z",
+          "valid_at": "2026-12-10T12:00:00Z",
+          "horizon_hours": 1,
+          "pollutant": "pm10",
+          "value": 93.72925968811336,
+          "unit": "\u00b5g/m\u00b3",
+          "training_target_kind": "modelled_estimate",
+          "evaluation_mode": "retrospective_research",
+          "experimental": true,
+          "quality_flags": [
+            "research_model_not_station_validated"
+          ],
+          "missing_features": [],
+          "aqi": {
+            "status": "unavailable",
+            "value": null,
+            "category": null,
+            "reason": "VERIFIED_HOURLY_AVERAGING_REQUIRED",
+            "standard": "CPCB_NAQI",
+            "profile": "CPCB_2014_TABLE_3_11_24H_CONSERVATIVE_V1",
+            "authority_url": "https://airquality.cpcb.gov.in/ccr_docs/FINAL-REPORT_AQI_.pdf",
+            "sub_indices": {}
+          },
+          "cached": false,
+          "limitations": [
+            "No prediction interval is claimed.",
+            "Research models forecast modelled concentrations; station-ground-truth accuracy is unverified."
+          ]
+        },
+        {
+          "status": "available",
+          "kind": "ml_prediction",
+          "forecast_run_id": "563f6a65-e545-4919-8e7f-d7c00c1e838f",
+          "forecast_record_id": "e933f6fb-8a74-409e-ab8a-79a9c08ace82",
+          "location_id": "2182beeb-216e-4664-9610-bfd1854fcd09",
+          "model_version": "b6918526344fda334906-linear_regression",
+          "algorithm": "linear_regression",
+          "issued_at": "2026-12-10T11:16:24.180509Z",
+          "origin_at": "2026-12-10T11:00:00Z",
+          "lead_reference": "hourly_grid_origin",
+          "feature_cutoff_at": "2026-12-10T11:16:24.180509Z",
+          "valid_at": "2026-12-10T17:00:00Z",
+          "horizon_hours": 6,
+          "pollutant": "pm10",
+          "value": 74.11138512142986,
+          "unit": "\u00b5g/m\u00b3",
+          "training_target_kind": "modelled_estimate",
+          "evaluation_mode": "retrospective_research",
+          "experimental": true,
+          "quality_flags": [
+            "research_model_not_station_validated",
+            "selected_model_did_not_beat_naive_validation"
+          ],
+          "missing_features": [],
+          "aqi": {
+            "status": "unavailable",
+            "value": null,
+            "category": null,
+            "reason": "VERIFIED_HOURLY_AVERAGING_REQUIRED",
+            "standard": "CPCB_NAQI",
+            "profile": "CPCB_2014_TABLE_3_11_24H_CONSERVATIVE_V1",
+            "authority_url": "https://airquality.cpcb.gov.in/ccr_docs/FINAL-REPORT_AQI_.pdf",
+            "sub_indices": {}
+          },
+          "cached": false,
+          "limitations": [
+            "No prediction interval is claimed.",
+            "Research models forecast modelled concentrations; station-ground-truth accuracy is unverified."
+          ]
+        },
+        {
+          "status": "available",
+          "kind": "ml_prediction",
+          "forecast_run_id": "c5852532-0afd-4190-87a0-47f98cbe79ef",
+          "forecast_record_id": "740810fb-8e86-498d-aa4e-41c3691d7a03",
+          "location_id": "2182beeb-216e-4664-9610-bfd1854fcd09",
+          "model_version": "ec13e6e7caf20764e385-xgboost",
+          "algorithm": "xgboost",
+          "issued_at": "2026-12-10T11:16:24.180509Z",
+          "origin_at": "2026-12-10T11:00:00Z",
+          "lead_reference": "hourly_grid_origin",
+          "feature_cutoff_at": "2026-12-10T11:16:24.180509Z",
+          "valid_at": "2026-12-10T23:00:00Z",
+          "horizon_hours": 12,
+          "pollutant": "pm10",
+          "value": 158.7533721923828,
+          "unit": "\u00b5g/m\u00b3",
+          "training_target_kind": "modelled_estimate",
+          "evaluation_mode": "retrospective_research",
+          "experimental": true,
+          "quality_flags": [
+            "research_model_not_station_validated",
+            "selected_model_did_not_beat_naive_validation"
+          ],
+          "missing_features": [],
+          "aqi": {
+            "status": "unavailable",
+            "value": null,
+            "category": null,
+            "reason": "VERIFIED_HOURLY_AVERAGING_REQUIRED",
+            "standard": "CPCB_NAQI",
+            "profile": "CPCB_2014_TABLE_3_11_24H_CONSERVATIVE_V1",
+            "authority_url": "https://airquality.cpcb.gov.in/ccr_docs/FINAL-REPORT_AQI_.pdf",
+            "sub_indices": {}
+          },
+          "cached": false,
+          "limitations": [
+            "No prediction interval is claimed.",
+            "Research models forecast modelled concentrations; station-ground-truth accuracy is unverified."
+          ]
+        },
+        {
+          "status": "available",
+          "kind": "ml_prediction",
+          "forecast_run_id": "2cb4f837-22ad-4b93-aa0b-a911436f1158",
+          "forecast_record_id": "923c83c7-e33f-4076-83e8-862e84563fdb",
+          "location_id": "2182beeb-216e-4664-9610-bfd1854fcd09",
+          "model_version": "267bfc96ae98e0afa3f9-random_forest",
+          "algorithm": "random_forest",
+          "issued_at": "2026-12-10T11:16:24.180509Z",
+          "origin_at": "2026-12-10T11:00:00Z",
+          "lead_reference": "hourly_grid_origin",
+          "feature_cutoff_at": "2026-12-10T11:16:24.180509Z",
+          "valid_at": "2026-12-11T11:00:00Z",
+          "horizon_hours": 24,
+          "pollutant": "pm10",
+          "value": 167.58292259397842,
+          "unit": "\u00b5g/m\u00b3",
+          "training_target_kind": "modelled_estimate",
+          "evaluation_mode": "retrospective_research",
+          "experimental": true,
+          "quality_flags": [
+            "research_model_not_station_validated"
+          ],
+          "missing_features": [],
+          "aqi": {
+            "status": "unavailable",
+            "value": null,
+            "category": null,
+            "reason": "VERIFIED_HOURLY_AVERAGING_REQUIRED",
+            "standard": "CPCB_NAQI",
+            "profile": "CPCB_2014_TABLE_3_11_24H_CONSERVATIVE_V1",
+            "authority_url": "https://airquality.cpcb.gov.in/ccr_docs/FINAL-REPORT_AQI_.pdf",
+            "sub_indices": {}
+          },
+          "cached": false,
+          "limitations": [
+            "No prediction interval is claimed.",
+            "Research models forecast modelled concentrations; station-ground-truth accuracy is unverified."
+          ]
+        },
+        {
+          "status": "available",
+          "kind": "ml_prediction",
+          "forecast_run_id": "724292b0-2063-46ba-bae4-f07b11f46d79",
+          "forecast_record_id": "50430c6a-afce-422b-886e-3cdd7dd89c9b",
+          "location_id": "2182beeb-216e-4664-9610-bfd1854fcd09",
+          "model_version": "792cef1be12c73a860c3-xgboost",
+          "algorithm": "xgboost",
+          "issued_at": "2026-12-10T11:16:24.180509Z",
+          "origin_at": "2026-12-10T11:00:00Z",
+          "lead_reference": "hourly_grid_origin",
+          "feature_cutoff_at": "2026-12-10T11:16:24.180509Z",
+          "valid_at": "2026-12-12T11:00:00Z",
+          "horizon_hours": 48,
+          "pollutant": "pm10",
+          "value": 178.1294403076172,
+          "unit": "\u00b5g/m\u00b3",
+          "training_target_kind": "modelled_estimate",
+          "evaluation_mode": "retrospective_research",
+          "experimental": true,
+          "quality_flags": [
+            "research_model_not_station_validated",
+            "selected_model_did_not_beat_naive_validation"
+          ],
+          "missing_features": [],
+          "aqi": {
+            "status": "unavailable",
+            "value": null,
+            "category": null,
+            "reason": "VERIFIED_HOURLY_AVERAGING_REQUIRED",
+            "standard": "CPCB_NAQI",
+            "profile": "CPCB_2014_TABLE_3_11_24H_CONSERVATIVE_V1",
+            "authority_url": "https://airquality.cpcb.gov.in/ccr_docs/FINAL-REPORT_AQI_.pdf",
+            "sub_indices": {}
+          },
+          "cached": false,
+          "limitations": [
+            "No prediction interval is claimed.",
+            "Research models forecast modelled concentrations; station-ground-truth accuracy is unverified."
+          ]
+        },
+        {
+          "status": "available",
+          "kind": "ml_prediction",
+          "forecast_run_id": "fe352e85-d1c8-4ec1-b1a4-b0147c789eed",
+          "forecast_record_id": "62911160-c8d2-4bc1-befa-dfccdbcd0c53",
+          "location_id": "2182beeb-216e-4664-9610-bfd1854fcd09",
+          "model_version": "060436bad29cf6147a72-xgboost",
+          "algorithm": "xgboost",
+          "issued_at": "2026-12-10T11:16:24.180509Z",
+          "origin_at": "2026-12-10T11:00:00Z",
+          "lead_reference": "hourly_grid_origin",
+          "feature_cutoff_at": "2026-12-10T11:16:24.180509Z",
+          "valid_at": "2026-12-13T11:00:00Z",
+          "horizon_hours": 72,
+          "pollutant": "pm10",
+          "value": 158.3911895751953,
+          "unit": "\u00b5g/m\u00b3",
+          "training_target_kind": "modelled_estimate",
+          "evaluation_mode": "retrospective_research",
+          "experimental": true,
+          "quality_flags": [
+            "research_model_not_station_validated",
+            "selected_model_did_not_beat_naive_validation"
+          ],
+          "missing_features": [],
+          "aqi": {
+            "status": "unavailable",
+            "value": null,
+            "category": null,
+            "reason": "VERIFIED_HOURLY_AVERAGING_REQUIRED",
+            "standard": "CPCB_NAQI",
+            "profile": "CPCB_2014_TABLE_3_11_24H_CONSERVATIVE_V1",
+            "authority_url": "https://airquality.cpcb.gov.in/ccr_docs/FINAL-REPORT_AQI_.pdf",
+            "sub_indices": {}
+          },
+          "cached": false,
+          "limitations": [
+            "No prediction interval is claimed.",
+            "Research models forecast modelled concentrations; station-ground-truth accuracy is unverified."
+          ]
+        },
+        {
+          "status": "available",
+          "kind": "ml_prediction",
+          "forecast_run_id": "f2dae61e-28aa-4d4b-b3e7-1b7df584092a",
+          "forecast_record_id": "bcdb3a7e-9eff-4983-99a9-56e360c2a0fb",
+          "location_id": "2182beeb-216e-4664-9610-bfd1854fcd09",
+          "model_version": "ccf98abddfe4364548cc-xgboost",
+          "algorithm": "xgboost",
+          "issued_at": "2026-12-10T11:16:24.180509Z",
+          "origin_at": "2026-12-10T11:00:00Z",
+          "lead_reference": "hourly_grid_origin",
+          "feature_cutoff_at": "2026-12-10T11:16:24.180509Z",
+          "valid_at": "2026-12-10T12:00:00Z",
+          "horizon_hours": 1,
+          "pollutant": "no2",
+          "value": 42.07958984375,
+          "unit": "\u00b5g/m\u00b3",
+          "training_target_kind": "modelled_estimate",
+          "evaluation_mode": "retrospective_research",
+          "experimental": true,
+          "quality_flags": [
+            "research_model_not_station_validated"
+          ],
+          "missing_features": [],
+          "aqi": {
+            "status": "unavailable",
+            "value": null,
+            "category": null,
+            "reason": "VERIFIED_HOURLY_AVERAGING_REQUIRED",
+            "standard": "CPCB_NAQI",
+            "profile": "CPCB_2014_TABLE_3_11_24H_CONSERVATIVE_V1",
+            "authority_url": "https://airquality.cpcb.gov.in/ccr_docs/FINAL-REPORT_AQI_.pdf",
+            "sub_indices": {}
+          },
+          "cached": false,
+          "limitations": [
+            "No prediction interval is claimed.",
+            "Research models forecast modelled concentrations; station-ground-truth accuracy is unverified."
+          ]
+        },
+        {
+          "status": "available",
+          "kind": "ml_prediction",
+          "forecast_run_id": "ebe22994-e5a4-4a01-a0f8-70bbd1a6b7ae",
+          "forecast_record_id": "ae91c57e-45b5-484d-906f-c934beb2f8f0",
+          "location_id": "2182beeb-216e-4664-9610-bfd1854fcd09",
+          "model_version": "ab30518a4b226f31204c-xgboost",
+          "algorithm": "xgboost",
+          "issued_at": "2026-12-10T11:16:24.180509Z",
+          "origin_at": "2026-12-10T11:00:00Z",
+          "lead_reference": "hourly_grid_origin",
+          "feature_cutoff_at": "2026-12-10T11:16:24.180509Z",
+          "valid_at": "2026-12-10T17:00:00Z",
+          "horizon_hours": 6,
+          "pollutant": "no2",
+          "value": 47.73528289794922,
+          "unit": "\u00b5g/m\u00b3",
+          "training_target_kind": "modelled_estimate",
+          "evaluation_mode": "retrospective_research",
+          "experimental": true,
+          "quality_flags": [
+            "research_model_not_station_validated"
+          ],
+          "missing_features": [],
+          "aqi": {
+            "status": "unavailable",
+            "value": null,
+            "category": null,
+            "reason": "VERIFIED_HOURLY_AVERAGING_REQUIRED",
+            "standard": "CPCB_NAQI",
+            "profile": "CPCB_2014_TABLE_3_11_24H_CONSERVATIVE_V1",
+            "authority_url": "https://airquality.cpcb.gov.in/ccr_docs/FINAL-REPORT_AQI_.pdf",
+            "sub_indices": {}
+          },
+          "cached": false,
+          "limitations": [
+            "No prediction interval is claimed.",
+            "Research models forecast modelled concentrations; station-ground-truth accuracy is unverified."
+          ]
+        },
+        {
+          "status": "available",
+          "kind": "ml_prediction",
+          "forecast_run_id": "fe830dc7-a1c0-4fa0-b9b1-f8710af00b59",
+          "forecast_record_id": "a4ee203d-4dae-49bd-bc80-6127ac4595c0",
+          "location_id": "2182beeb-216e-4664-9610-bfd1854fcd09",
+          "model_version": "e953551fd1a93154ef48-random_forest",
+          "algorithm": "random_forest",
+          "issued_at": "2026-12-10T11:16:24.180509Z",
+          "origin_at": "2026-12-10T11:00:00Z",
+          "lead_reference": "hourly_grid_origin",
+          "feature_cutoff_at": "2026-12-10T11:16:24.180509Z",
+          "valid_at": "2026-12-10T23:00:00Z",
+          "horizon_hours": 12,
+          "pollutant": "no2",
+          "value": 36.61047846775515,
+          "unit": "\u00b5g/m\u00b3",
+          "training_target_kind": "modelled_estimate",
+          "evaluation_mode": "retrospective_research",
+          "experimental": true,
+          "quality_flags": [
+            "research_model_not_station_validated"
+          ],
+          "missing_features": [],
+          "aqi": {
+            "status": "unavailable",
+            "value": null,
+            "category": null,
+            "reason": "VERIFIED_HOURLY_AVERAGING_REQUIRED",
+            "standard": "CPCB_NAQI",
+            "profile": "CPCB_2014_TABLE_3_11_24H_CONSERVATIVE_V1",
+            "authority_url": "https://airquality.cpcb.gov.in/ccr_docs/FINAL-REPORT_AQI_.pdf",
+            "sub_indices": {}
+          },
+          "cached": false,
+          "limitations": [
+            "No prediction interval is claimed.",
+            "Research models forecast modelled concentrations; station-ground-truth accuracy is unverified."
+          ]
+        },
+        {
+          "status": "available",
+          "kind": "ml_prediction",
+          "forecast_run_id": "05ce5854-639b-4cba-aabb-487c009e1128",
+          "forecast_record_id": "b695b485-9c14-4b01-8a8a-a0efc3d82f3d",
+          "location_id": "2182beeb-216e-4664-9610-bfd1854fcd09",
+          "model_version": "57225403e4faff217fd5-random_forest",
+          "algorithm": "random_forest",
+          "issued_at": "2026-12-10T11:16:24.180509Z",
+          "origin_at": "2026-12-10T11:00:00Z",
+          "lead_reference": "hourly_grid_origin",
+          "feature_cutoff_at": "2026-12-10T11:16:24.180509Z",
+          "valid_at": "2026-12-11T11:00:00Z",
+          "horizon_hours": 24,
+          "pollutant": "no2",
+          "value": 50.64063753851408,
+          "unit": "\u00b5g/m\u00b3",
+          "training_target_kind": "modelled_estimate",
+          "evaluation_mode": "retrospective_research",
+          "experimental": true,
+          "quality_flags": [
+            "research_model_not_station_validated"
+          ],
+          "missing_features": [],
+          "aqi": {
+            "status": "unavailable",
+            "value": null,
+            "category": null,
+            "reason": "VERIFIED_HOURLY_AVERAGING_REQUIRED",
+            "standard": "CPCB_NAQI",
+            "profile": "CPCB_2014_TABLE_3_11_24H_CONSERVATIVE_V1",
+            "authority_url": "https://airquality.cpcb.gov.in/ccr_docs/FINAL-REPORT_AQI_.pdf",
+            "sub_indices": {}
+          },
+          "cached": false,
+          "limitations": [
+            "No prediction interval is claimed.",
+            "Research models forecast modelled concentrations; station-ground-truth accuracy is unverified."
+          ]
+        },
+        {
+          "status": "available",
+          "kind": "ml_prediction",
+          "forecast_run_id": "58ab8da9-73f5-49a0-9d89-1a39529fb396",
+          "forecast_record_id": "076f1927-6d9b-4862-9781-288684014624",
+          "location_id": "2182beeb-216e-4664-9610-bfd1854fcd09",
+          "model_version": "215aed1e4aeb3957e215-random_forest",
+          "algorithm": "random_forest",
+          "issued_at": "2026-12-10T11:16:24.180509Z",
+          "origin_at": "2026-12-10T11:00:00Z",
+          "lead_reference": "hourly_grid_origin",
+          "feature_cutoff_at": "2026-12-10T11:16:24.180509Z",
+          "valid_at": "2026-12-12T11:00:00Z",
+          "horizon_hours": 48,
+          "pollutant": "no2",
+          "value": 44.822463586911375,
+          "unit": "\u00b5g/m\u00b3",
+          "training_target_kind": "modelled_estimate",
+          "evaluation_mode": "retrospective_research",
+          "experimental": true,
+          "quality_flags": [
+            "research_model_not_station_validated"
+          ],
+          "missing_features": [],
+          "aqi": {
+            "status": "unavailable",
+            "value": null,
+            "category": null,
+            "reason": "VERIFIED_HOURLY_AVERAGING_REQUIRED",
+            "standard": "CPCB_NAQI",
+            "profile": "CPCB_2014_TABLE_3_11_24H_CONSERVATIVE_V1",
+            "authority_url": "https://airquality.cpcb.gov.in/ccr_docs/FINAL-REPORT_AQI_.pdf",
+            "sub_indices": {}
+          },
+          "cached": false,
+          "limitations": [
+            "No prediction interval is claimed.",
+            "Research models forecast modelled concentrations; station-ground-truth accuracy is unverified."
+          ]
+        },
+        {
+          "status": "available",
+          "kind": "ml_prediction",
+          "forecast_run_id": "9bfa0ad3-dd60-4fdf-a4cd-ea783c43c50e",
+          "forecast_record_id": "13391115-be2a-431f-8c6b-f6dbfdc07517",
+          "location_id": "2182beeb-216e-4664-9610-bfd1854fcd09",
+          "model_version": "9848fc1a1a2b25a0b6d5-random_forest",
+          "algorithm": "random_forest",
+          "issued_at": "2026-12-10T11:16:24.180509Z",
+          "origin_at": "2026-12-10T11:00:00Z",
+          "lead_reference": "hourly_grid_origin",
+          "feature_cutoff_at": "2026-12-10T11:16:24.180509Z",
+          "valid_at": "2026-12-13T11:00:00Z",
+          "horizon_hours": 72,
+          "pollutant": "no2",
+          "value": 52.18892197892582,
+          "unit": "\u00b5g/m\u00b3",
+          "training_target_kind": "modelled_estimate",
+          "evaluation_mode": "retrospective_research",
+          "experimental": true,
+          "quality_flags": [
+            "research_model_not_station_validated"
+          ],
+          "missing_features": [],
+          "aqi": {
+            "status": "unavailable",
+            "value": null,
+            "category": null,
+            "reason": "VERIFIED_HOURLY_AVERAGING_REQUIRED",
+            "standard": "CPCB_NAQI",
+            "profile": "CPCB_2014_TABLE_3_11_24H_CONSERVATIVE_V1",
+            "authority_url": "https://airquality.cpcb.gov.in/ccr_docs/FINAL-REPORT_AQI_.pdf",
+            "sub_indices": {}
+          },
+          "cached": false,
+          "limitations": [
+            "No prediction interval is claimed.",
+            "Research models forecast modelled concentrations; station-ground-truth accuracy is unverified."
+          ]
+        }
+      ],
+      "unavailable": [],
+      "aqi": [
+        {
+          "status": "unavailable",
+          "value": null,
+          "category": null,
+          "reason": "VERIFIED_HOURLY_AVERAGING_REQUIRED",
+          "standard": "CPCB_NAQI",
+          "profile": "CPCB_2014_TABLE_3_11_24H_CONSERVATIVE_V1",
+          "authority_url": "https://airquality.cpcb.gov.in/ccr_docs/FINAL-REPORT_AQI_.pdf",
+          "sub_indices": {}
+        }
+      ],
+      "resolution": "evaluated_lead_hours_only"
+    },
+    "meta": {
+      "request_id": "1eb18b2f-3702-4968-a818-95307f8acbe9",
+      "generated_at": "2026-12-10T11:16:37.456539Z",
+      "status": "available",
+      "next_cursor": null,
+      "warnings": [
+        "EXPERIMENTAL_MODELLED_TARGET_RESEARCH"
+      ]
+    }
+  },
+  "unsupported_horizon": {
+    "data": null,
+    "meta": {
+      "request_id": "eed44e22-e937-49b3-926c-c69008d06f2d",
+      "generated_at": "2026-12-10T11:16:37.493553Z",
+      "status": "unavailable",
+      "next_cursor": null,
+      "warnings": [
+        "MODEL_OR_HORIZON_NOT_TRAINED"
+      ]
+    }
+  },
+  "shap_check": {
+    "status": "available",
+    "method": "shap_tree_interventional",
+    "scope": "saved_ml_prediction"
+  },
+  "metrics_endpoint_rows": 12,
+  "heldout_response": {
+    "data": {
+      "kind": "heldout_backtest",
+      "model_version": "ca8a798d32e5a9f8124a-random_forest",
+      "target_kind": "modelled_estimate",
+      "mode": "retrospective_research",
+      "points": [
+        {
+          "origin_at": "2026-11-23 11:00:00+00:00",
+          "target_at": "2026-11-24 11:00:00+00:00",
+          "actual": 40.7,
+          "random_forest": 51.15979356407482
+        },
+        {
+          "origin_at": "2026-11-23 12:00:00+00:00",
+          "target_at": "2026-11-24 12:00:00+00:00",
+          "actual": 81.3,
+          "random_forest": 74.35266591333502
+        },
+        {
+          "origin_at": "2026-11-23 13:00:00+00:00",
+          "target_at": "2026-11-24 13:00:00+00:00",
+          "actual": 92.4,
+          "random_forest": 91.84879137245716
+        }
+      ],
+      "next_offset": 3
+    },
+    "meta": {
+      "request_id": "d5586bd7-f3f7-4c80-ad80-4b26d650cfb6",
+      "generated_at": "2026-12-10T11:16:37.764704Z",
+      "status": "available",
+      "next_cursor": null,
+      "warnings": []
+    }
+  },
+  "tests": {
+    "passed": 112,
+    "warnings": 0,
+    "skipped": 0,
+    "duration_seconds": 83.24
+  },
+  "limitations": [
+    "Actual trained research models against modelled data; no measured-station or point-in-time operational accuracy claim.",
+    "Some long-lead regressors underperform naive benchmarks; negative R\u00b2 is retained.",
+    "AQI remains unavailable because the required verified averaging semantics/windows are absent."
+  ]
+}

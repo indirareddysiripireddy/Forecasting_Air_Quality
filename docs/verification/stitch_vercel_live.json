@@ -1,0 +1,29 @@
+{
+  "url": "https://aerosense-ai-eight.vercel.app",
+  "checks": {
+    "health": {
+      "http_status": 200,
+      "status": "partial"
+    },
+    "cities": {
+      "http_status": 200,
+      "status": "available",
+      "count": 56
+    },
+    "current": {
+      "http_status": 200,
+      "status": "partial",
+      "air_measurements": 6,
+      "weather_measurements": 3,
+      "aqi": null,
+      "source_kinds": [
+        "modelled_estimate"
+      ]
+    },
+    "forecast": {
+      "http_status": 200,
+      "status": "available",
+      "future_points": 24
+    }
+  }
+}

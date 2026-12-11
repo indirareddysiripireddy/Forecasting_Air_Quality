@@ -1,0 +1,46 @@
+[
+  {
+    "provider": "Open-Meteo",
+    "domain": "air_quality",
+    "kind": "modelled_estimate",
+    "retrieved_at": "2026-12-10T14:23:24.838947+00:00",
+    "status": 200,
+    "current": {
+      "time": "2026-12-10T14:00",
+      "interval": 3600,
+      "pm2_5": 70.3,
+      "pm10": 80.1
+    },
+    "units": {
+      "time": "iso8601",
+      "interval": "seconds",
+      "pm2_5": "\u03bcg/m\u00b3",
+      "pm10": "\u03bcg/m\u00b3"
+    },
+    "source_url": "https://air-quality-api.open-meteo.com/v1/air-quality",
+    "note": "Direct external verification only; not inserted as invented observation or AQI."
+  },
+  {
+    "provider": "Open-Meteo",
+    "domain": "weather",
+    "kind": "modelled_estimate",
+    "retrieved_at": "2026-12-10T14:23:24.838947+00:00",
+    "status": 200,
+    "current": {
+      "time": "2026-12-10T14:15",
+      "interval": 900,
+      "temperature_2m": 20.0,
+      "relative_humidity_2m": 67,
+      "wind_speed_10m": 7.3
+    },
+    "units": {
+      "time": "iso8601",
+      "interval": "seconds",
+      "temperature_2m": "\u00b0C",
+      "relative_humidity_2m": "%",
+      "wind_speed_10m": "km/h"
+    },
+    "source_url": "https://api.open-meteo.com/v1/forecast",
+    "note": "Direct external verification only; not inserted as invented observation or AQI."
+  }
+]

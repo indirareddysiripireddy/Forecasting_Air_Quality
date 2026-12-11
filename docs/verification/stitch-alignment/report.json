@@ -1,0 +1,95 @@
+{
+  "base": "http://127.0.0.1:3002",
+  "checked_at": "2026-12-11T05:58:35.727Z",
+  "pages": [
+    {
+      "path": "/",
+      "status": 200,
+      "desktopOverflow": false,
+      "mobileOverflow": false,
+      "accessibility": [],
+      "lightAccessibility": []
+    },
+    {
+      "path": "/dashboard",
+      "status": 200,
+      "desktopOverflow": false,
+      "mobileOverflow": false,
+      "accessibility": [],
+      "lightAccessibility": []
+    },
+    {
+      "path": "/explore",
+      "status": 200,
+      "desktopOverflow": false,
+      "mobileOverflow": false,
+      "accessibility": [],
+      "lightAccessibility": []
+    },
+    {
+      "path": "/forecast",
+      "status": 200,
+      "desktopOverflow": false,
+      "mobileOverflow": false,
+      "accessibility": [],
+      "lightAccessibility": []
+    },
+    {
+      "path": "/models",
+      "status": 200,
+      "desktopOverflow": false,
+      "mobileOverflow": false,
+      "accessibility": [],
+      "lightAccessibility": []
+    },
+    {
+      "path": "/analytics",
+      "status": 200,
+      "desktopOverflow": false,
+      "mobileOverflow": false,
+      "accessibility": [],
+      "lightAccessibility": []
+    },
+    {
+      "path": "/health",
+      "status": 200,
+      "desktopOverflow": false,
+      "mobileOverflow": false,
+      "accessibility": [],
+      "lightAccessibility": []
+    },
+    {
+      "path": "/insights",
+      "status": 200,
+      "desktopOverflow": false,
+      "mobileOverflow": false,
+      "accessibility": [],
+      "lightAccessibility": []
+    },
+    {
+      "path": "/alerts",
+      "status": 200,
+      "desktopOverflow": false,
+      "mobileOverflow": false,
+      "accessibility": [],
+      "lightAccessibility": []
+    },
+    {
+      "path": "/account",
+      "status": 200,
+      "desktopOverflow": false,
+      "mobileOverflow": false,
+      "accessibility": [],
+      "lightAccessibility": []
+    },
+    {
+      "path": "/admin",
+      "status": 200,
+      "desktopOverflow": false,
+      "mobileOverflow": false,
+      "accessibility": [],
+      "lightAccessibility": []
+    }
+  ],
+  "pageErrors": []
+}

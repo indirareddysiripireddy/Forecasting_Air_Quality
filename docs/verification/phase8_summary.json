@@ -1,0 +1,60 @@
+{
+  "verified_at": "2026-12-10T15:43:18.030367+00:00",
+  "phase": 8,
+  "overall": "native_demo_verified_container_execution_blocked",
+  "backend": {
+    "passed": 153,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 103.37
+  },
+  "api_operations": {
+    "total": 45,
+    "requested": 45,
+    "successful_response": 45
+  },
+  "frontend_unit": {
+    "passed": 28,
+    "failed": 0
+  },
+  "standalone_browser": {
+    "startTime": "2026-12-10T15:35:20.180Z",
+    "duration": 138000.53399999999,
+    "expected": 15,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "real_workflows": {
+    "startTime": "2026-12-10T15:35:26.609Z",
+    "duration": 133207.61599999998,
+    "expected": 9,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "fresh_native_install": "passed",
+  "real_native_model_inference": "passed",
+  "standalone_build_and_start": "passed",
+  "compose_config": "passed",
+  "docker_build": "not_run_no_engine",
+  "docker_start": "not_run_no_engine",
+  "temporary_ports_closed": {
+    "3001": true,
+    "8001": true,
+    "55434": true
+  },
+  "production_release_claimed": false,
+  "pending": [
+    "Docker Engine and actual Linux image/container verification",
+    "official AQI eligibility and complete methodology",
+    "observed station and point-in-time operational model validation",
+    "authorized provider coverage",
+    "email/push/consent/recovery flows",
+    "public security, distributed limiting, backup/restore/load and cross-browser/accessibility release gates"
+  ],
+  "dependency_known_vulnerabilities": 0,
+  "configured_secret_findings": 0,
+  "typecheck_lint_format": "passed",
+  "pip_consistency": "passed"
+}
